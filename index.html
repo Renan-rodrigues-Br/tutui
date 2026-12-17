@@ -1638,7 +1638,7 @@ function menuMain(){state='title';hideOv();let sv=null;try{sv=JSON.parse(localSt
  <button class="big b2" data-a="online">Jogar em dupla online</button>
  <button class="alt" data-a="cfg">Configurações</button>
  <button class="alt" data-a="criar">Modo criativo · em breve</button></div>
- <p class="mut" id="mmsg"></p>`,
+ <p class="mut" id="mmsg"></p><p class="mut" style="font-size:13px">versão 1.0.1</p>`,
  {cont:()=>{score=sv.score|0;lives=sv.lives|0||3;bud.on=true;if(COARSE)goFull();startLevel(Math.min(sv.lvl|0,LV.length-1))},
   solo:()=>{if(COARSE)goFull();newGame()},online:menuOnline,cfg:menuCfg,
   criar:()=>{$('mmsg').textContent='O modo criativo vem na próxima versão: você vai montar suas próprias fases com blocos, moedas e bichos.'}})}
