@@ -1,0 +1,22 @@
+TUTUI: RUMO AO COLÉGIO, versão instalável (app web)
+
+Esta pasta é o jogo pronto para virar app no tablet ou no celular:
+ícone na tela inicial, tela cheia e funciona sem internet depois da primeira vez.
+
+1) Coloque a pasta num site gratuito (precisa ser https):
+   GitHub Pages:
+   - Crie um repositório público (por exemplo "tutui").
+   - Envie TODOS os arquivos desta pasta (Add file > Upload files).
+   - Settings > Pages > Branch: main / (root) > Save.
+   - Em 1 ou 2 minutos o endereço aparece: https://SEU-USUARIO.github.io/tutui/
+   Ou Netlify Drop (app.netlify.com/drop): arraste a pasta inteira para a página.
+   Crie a conta grátis, senão o site some em 1 hora.
+
+2) No tablet (Android), abra o endereço no Chrome.
+   Menu ⋮ > "Instalar app" (ou "Adicionar à tela inicial").
+   No iPad, use o Safari: botão Compartilhar > "Adicionar à Tela de Início".
+
+3) Pronto: o ícone do Tutui fica na tela inicial e abre em tela cheia, deitado ou em pé.
+
+Para atualizar o jogo, troque o index.html no site.
+O app pega a versão nova na próxima vez que abrir com internet.
