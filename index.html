@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tutui">
 <title>Tutui: rumo ao colégio</title>
-<meta name="claude:search" content="Jogo de plataforma 2D no navegador: Tutui, um menino de boné verde, ajudado pelo pai super-herói e pela mãe, está atrasado e precisa chegar ao colégio atravessando a selva, um rio onde nada debaixo d'água, o cânion e a noite. No rio há caranguejos, águas-vivas, polvos e peixes-espada, que viram espada para o Tutui. O boné mágico dele o transforma em onça, arara, tatu, macaco ou leão. Chefões com barra de vida que ficam tontos: Formiga Rainha, Polvo Gigante, T-Rex, Nave-mãe e a Sucuri Gigante final. Tem menu inicial, lojinha para gastar as moedas em melhorias e roupas, e um modo em dupla online em que papai, mamãe ou um amigo jogam junto de outro aparelho, viram bicho e abrem portões de equipe. Teclado no PC e botões no celular.">
+<meta name="claude:search" content="Jogo de plataforma 2D no navegador: Tutui, um menino de boné verde, ajudado pelo pai super-herói e pela mãe, está atrasado e precisa chegar ao colégio atravessando a selva, um rio onde nada debaixo d'água, o cânion e a noite. No rio há caranguejos, águas-vivas, polvos e peixes-espada, que viram espada para o Tutui. O boné mágico dele o transforma em onça, arara, tatu, macaco ou leão. Chefões com barra de vida que ficam tontos: Formiga Rainha, Polvo Gigante, T-Rex, Nave-mãe e a Sucuri Gigante final. Tem menu inicial, lojinha para gastar as moedas em melhorias e roupas, e um modo em dupla online em que papai, mamãe ou um amigo jogam junto de outro aparelho, viram bicho e abrem portões de equipe. Dá para montar no cavalinho, no tucano, num carrinho e numa nave espacial. Teclado no PC e botões no celular.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -32,7 +32,7 @@ header p{margin:0;color:var(--mut)}
 </style>
 <header>
   <h1>Tutui: rumo ao colégio</h1>
-  <p>Protótipo v1.3.1 · 9 fases · sozinho ou em dupla online · lojinha</p>
+  <p>Protótipo v1.4 · 9 fases · sozinho ou em dupla online · lojinha</p>
 </header>
 
 <style>
@@ -218,7 +218,7 @@ const LV=[
   spikes:[[30,2],[74,2]],
   enemies:[[18,12,'ant'],[44,12,'ant'],[58,12,'dino'],[70,12,'ant'],[92,12,'ant'],[106,12,'dino']],
   coins:[[6,11,3],[104,11,5]],
-  mounts:[['cap',9],['tuc',80]],
+  mounts:[['cap',9],['tuc',80],['car',34]],
   items:[['lumi',70,10],['mag',28,10],['esc',46,10],['mola',63,11],['jet',91,10],['esc',121,10]]},
  {name:'Cânion',th:'canion',W:140,boss:'rex',dad:{trig:136,gx:142,n:13},
   gaps:[[20,4],[38,3],[56,5],[75,4],[95,6],[118,3]],
@@ -227,7 +227,7 @@ const LV=[
   spikes:[[27,2],[46,3],[70,2],[88,3],[114,2]],
   enemies:[[16,12,'ant'],[34,12,'dino'],[45,8,'ant'],[64,12,'dino'],[67,6,'ant'],[82,12,'dino'],[111,7,'ant'],[122,12,'dino'],[127,8,'ant'],[90,5,'ufo']],
   coins:[[8,11,4],[132,7,2]],
-  mounts:[['tuc',11],['cap',63]],
+  mounts:[['tuc',11],['cap',63],['car',104]],
   items:[['lumi',99,5],['jet',41,10],['mag',80,10],['esc',105,11],['mola',116,11],['mola',141,10]]},
  {name:'Noite',th:'noite',W:150,boss:['mother','snake'],mom:9,team:[[6,11,14]],
   gaps:[[18,5],[34,4],[52,6],[70,3],[82,7],[104,5],[122,4],[134,3]],
@@ -236,7 +236,7 @@ const LV=[
   spikes:[[28,3],[46,2],[64,3],[78,2],[96,3],[116,2],[140,2]],
   enemies:[[12,12,'ant'],[26,12,'ant'],[36,7,'ant'],[44,12,'dino'],[62,12,'ant'],[71,7,'ant'],[76,12,'ant'],[94,12,'dino'],[110,12,'ant'],[113,8,'ant'],[124,7,'ant'],[130,12,'ant'],[138,12,'ant'],[30,6,'ufo'],[60,5,'ufo'],[92,5,'ufo'],[118,5,'ufo'],[145,7,'ufo']],
   coins:[[6,11,4],[142,10,3]],
-  mounts:[['cap',8],['tuc',66]],
+  mounts:[['cap',8],['tuc',66],['nave',40]],
   items:[['lumi',107,5],['esc',24,11],['mag',45,10],['jet',80,10],['mola',111,11],['esc',128,10],['jet',151,9]]}
 ];
 const ITEM={espada:{n:'Espada de peixe-espada',d:25},lumi:{n:'Lumi',d:0},mag:{n:'Ímã',d:12},mola:{n:'Tênis-mola',d:12},esc:{n:'Escudo',d:0},jet:{n:'Jetpack',d:6}};
@@ -278,7 +278,7 @@ function caveLevel(){
  return E}
 function skyLevel(){
  const W=184,E={name:'Céu da Arara',th:'ceu',W,boss:null,noExt:1,need:'arara',hint:'Esta fase pede a ARARA! Aperte Q até virar arara e segure o pulo para voar por cima dos abismos e das torres.',
-  gaps:[],plats:[],blocks:[],spikes:[],enemies:[],coins:[[4,11,4]],mounts:[],items:[['lumi',100,6],['esc',58,6]],vines:[],cracks:[]};
+  gaps:[],plats:[],blocks:[],spikes:[],enemies:[],coins:[[4,11,4]],mounts:[['nave',48]],items:[['lumi',100,6],['esc',58,6]],vines:[],cracks:[]};
  for(let x=12,k=0;x<W-22;x+=18,k++){
   E.gaps.push([x+4,12]);E.coins.push([x+6,7,8]);
   if(k%2===0)E.enemies.push([x+9,5,'ufo']);
@@ -304,7 +304,7 @@ function lionLevel(){
  return E}
 LV.splice(3,0,monkeyLevel());LV.splice(6,0,lionLevel());
 const REX={a:'#d4884a',b:'#7a3f1c',belly:'#f3d7a6',sp:'#2f6f9a'},DINO={a:'#7ad35e',b:'#2f8a3c',belly:'#e3f5b5',sp:'#ff9a3c'};
-const TUC_TIME=8;
+const TUC_TIME=8,NAVE_TIME=12;
 const FORM={tito:{n:'Tutui',sp:210,jp:640},onca:{n:'Onça',sp:290,jp:700},arara:{n:'Arara',sp:200,jp:600},tatu:{n:'Tatu',sp:230,jp:600},macaco:{n:'Macaco',sp:230,jp:680},leao:{n:'Leão',sp:260,jp:780}};
 const ORDER=['tito','onca','arara','tatu','macaco','leao'];
 
@@ -365,7 +365,7 @@ function build(L0){
  for(const[x,y,n]of L.plats)for(let i=0;i<n;i++)add(x+i,y-1);
  for(const[x,y,n]of L.coins)for(let i=0;i<n;i++)add(x+i,y);
  const en=L.enemies.map(([x,y,k])=>k==='ufo'?mkEnemy(k,x*T,(y+1)*T):mkEnemy(k,x*T+2,(y+1)*T));
- const mounts=L.mounts.map(([k,x])=>k==='cap'?{k,x:x*T,y:13*T-18,w:22,h:18,vx:0,vy:0,on:false,cool:0,t:0,face:1}:{k,x:x*T,y:10*T,w:22,h:18,hy:10*T,cool:0,t:Math.random()*6,face:1,gone:0});
+ const mounts=L.mounts.map(([k,x])=>k==='cap'||k==='car'?{k,x:x*T,y:13*T-(k==='car'?16:18),w:k==='car'?30:22,h:k==='car'?16:18,vx:0,vy:0,on:false,cool:0,t:0,face:1}:{k,x:x*T,y:10*T,w:22,h:18,hy:10*T,cool:0,t:Math.random()*6,face:1,gone:0});
  const items=L.items.map(([k,x,y])=>({k,x:x*T+T/2,y:y*T+T/2,got:0}));
  const cps=[];for(let x=24;x<L.W-8;x+=28){let c=x;while(c<x+10&&!(g[13][c]==='#'&&g[12][c]==='.'&&g[11][c]==='.'))c++;if(c<x+10)cps.push({x:c,on:0})}
  let mid=Math.floor(L.W/2);
@@ -450,21 +450,22 @@ function resetArena(){M.boss=makeBoss(M.boss.k,M.A);M.sweep=null;M.arena=false;M
 function die(){
  if(P.dead)return;
  P.dead=1.3;lives--;P.vy=-520;P.vx=0;sfx('die');
- if(P.mount==='tuc')M.mounts.push({k:'tuc',x:P.x,y:P.y,w:22,h:18,t:0,face:P.face,gone:1});
+ if(P.mount==='tuc'||P.mount==='nave')M.mounts.push({k:P.mount,x:P.x,y:P.y,w:22,h:18,t:0,face:P.face,gone:1});
  P.mount=null;P.jet=0;P.mag=0;P.mola=0;P.shield=0;P.form='tito';P.dash=0;P.roll=0;P.hang=0;
  burst(P.x+8,P.y+11,'#e84a3c',14,180);
 }
 
 function dropMount(){
  if(P.mount==='cap')M.mounts.push({k:'cap',x:P.x-3,y:P.y+P.h-18,w:22,h:18,vx:-P.face*170,vy:-200,on:false,cool:1.4,t:0,face:-P.face});
- else if(P.mount==='tuc')M.mounts.push({k:'tuc',x:P.x-3,y:P.y,w:22,h:18,t:0,face:P.face,gone:1});
+ else if(P.mount==='car')M.mounts.push({k:'car',x:P.x-7,y:P.y+P.h-16,w:30,h:16,vx:-P.face*190,vy:-160,on:false,cool:1.4,t:0,face:P.face});
+ else if(P.mount==='tuc'||P.mount==='nave')M.mounts.push({k:P.mount,x:P.x-3,y:P.y,w:22,h:18,t:0,face:P.face,gone:1});
  P.mount=null;P.fly=0;
 }
 
 function hurt(){
  if(P.inv>0||P.dead||(M.dad&&M.dad.st==='carry'))return;
  if(P.shield){P.shield=0;P.inv=1.4;P.vy=-480;sfx('hurt');burst(P.x+8,P.y+11,'#7fd3ff',12,160);say('Escudo!',P.x+8,P.y-14);return}
- if(P.mount){const n=P.mount==='cap'?'Cavalinho fugiu!':'Tucano voou!';dropMount();P.inv=1.4;P.vy=-480;sfx('hurt');say(n,P.x+8,P.y-14);return}
+ if(P.mount){const n={cap:'Cavalinho fugiu!',tuc:'Tucano voou!',car:'O carrinho escapou!',nave:'A nave voou embora!'}[P.mount];dropMount();P.inv=1.4;P.vy=-480;sfx('hurt');say(n,P.x+8,P.y-14);return}
  if(P.form!=='tito'){P.form='tito';P.hang=0;P.wcdM=[8,5,3][UPG.bone||0];P.wcd=P.wcdM;P.dash=0;P.roll=0;P.inv=1.4;P.vy=-480;sfx('hurt');burst(P.x+8,P.y+13,'#7dff9a',14,160);say('Voltou a ser Tutui!',P.x+8,P.y-16);return}
  if(bud.on){bud.on=false;P.inv=1.6;P.vy=-480;sfx('save');shake=.35;for(let i=0;i<3;i++)burst(bud.x,bud.y,['#f6ff8a','#ffffff','#9dff7a'][i],12,180);say('Lumi te salvou!',P.x+8,P.y-16);return}
  die();
@@ -480,6 +481,8 @@ function morph(to){if(P.dead)return;if(P.wcd>0){say('Boné recarregando...',P.x+
  P.form=nx;P.fcd=.45;P.dash=0;P.roll=0;P.cool=0;P.hang=0;sfx('morph');shake=.15;
  burst(P.x+8,P.y+13,'#7dff9a',14,170);burst(P.x+8,P.y+13,'#e8fff2',10,120);say(FORM[nx].n+'!',P.x+8,P.y-18)}
 function attack(){if(P.dead)return;
+ if(P.mount==='nave'){if(P.cool>0)return;P.cool=.18;P.shotT=.1;M.fea.push({x:P.x+8+P.face*22,y:P.y+P.h-9,vx:P.face*600,t:0,k:'las'});sfx('zap');return}
+ if(P.mount==='car'){if(P.cool>0)return;P.cool=.9;P.dash=.35;sfx('dash');burst(P.x+8-P.face*16,P.y+P.h-4,'rgba(220,220,220,.9)',8,90);return}
  if(P.espada>0){if(P.cool>0)return;P.slash=.22;P.slashHit=0;P.cool=.32;sfx('slash');return}
  if(P.form==='tito'){shoot();return}
  if(P.cool>0)return;
@@ -612,7 +615,7 @@ function touchE(e){
   if(!P.dead&&e.cd<=0&&hit(P,e)){
    const top=e.k!=='jelly'&&P.vy>0&&P.y+P.h-e.y<(e.k==='dino'?16:14);
    if(top){e.hp--;e.cd=.3;P.vy=e.k==='dino'?-520:-440;P.air=0;if(e.hp<=0)kill(e);else{e.stun=1;sfx('stomp');say('Mais uma!',e.x+e.w/2,e.y-8)}}
-   else if(P.mount==='cap'&&e.k!=='ufo'){e.cd=.4;if(e.hp>1){e.hp--;e.stun=1;e.x+=P.face*20;sfx('stomp')}else{kill(e);say('+'+ED[e.k].pts,e.x+e.w/2,e.y-8)}}
+   else if((P.mount==='cap'||P.mount==='car')&&e.k!=='ufo'){e.cd=.4;if(e.hp>1&&P.mount==='cap'){e.hp--;e.stun=1;e.x+=P.face*20;sfx('stomp')}else{kill(e);say('+'+ED[e.k].pts,e.x+e.w/2,e.y-8)}}
    else if(e.k==='dino'&&e.stun>0){}
    else hurt();
   }
@@ -643,14 +646,15 @@ function stepPlayer(dt){
   const L=keys.l||tch.l,R=keys.r||tch.r,J=keys.j||tch.j;P.jh=J;
   const d=(R?1:0)-(L?1:0);if(d)P.face=d;
   const wet=!!(M.water&&P.x+8>=M.water.x0*T&&P.y+13>M.water.top);
-  const spd=(P.mount==='cap'?270:P.roll>0?330:FORM[P.form].sp)*(wet&&!(P.dash>0)&&!(P.roll>0)?.72:1);
+  const spd=(P.mount==='car'?340:P.mount==='cap'?270:P.roll>0?330:FORM[P.form].sp)*(wet&&!(P.dash>0)&&!(P.roll>0)?.72:1);
   P.hangCd=Math.max(0,P.hangCd-dt);P.swing=Math.max(0,P.swing-dt);P.roarT=Math.max(0,P.roarT-dt);
   {let tgt=d?d*spd:(P.roll>0?P.face*330:0);if(P.swing>0&&d!==-P.face)tgt=P.face*Math.max(spd,340);P.vx+=(tgt-P.vx)*Math.min(1,dt*(P.on?14:7))}
   if(P.dash>0){P.vx=P.face*520;P.vy=Math.min(P.vy,60);if(Math.random()<.5)parts.push({x:P.x+8-P.face*10,y:P.y+18+Math.random()*6,vx:-P.face*80,vy:-20,life:.25,c:'rgba(255,255,255,.7)'})}
   P.rang+=Math.abs(P.vx)*dt/9;
+  if(P.mount==='car'&&P.on&&Math.abs(P.vx)>60&&Math.random()<.25)parts.push({x:P.x+8-P.face*17,y:P.y+P.h-5,vx:-P.face*40,vy:-30,g:-20,life:.5,c:'rgba(230,230,230,.8)'});
   if(P.on){P.coy=.1;P.air=0}else P.coy-=dt;
   if(jp){P.buf=.13;jp=false}else P.buf-=dt;
-  const flying=!wet&&(P.mount==='tuc'||P.jet>0||(P.form==='arara'&&!P.mount));
+  const flying=!wet&&(P.mount==='tuc'||P.mount==='nave'||P.jet>0||(P.form==='arara'&&!P.mount));
   if(P.hang&&(P.form!=='macaco'||P.mount))P.hang=0;
   if(P.form==='macaco'&&!P.mount&&!wet&&!P.hang&&!P.on&&P.hangCd<=0){const tx=Math.floor((P.x+8)/T);for(let yy=Math.floor(P.y/T);yy<=Math.floor((P.y+12)/T);yy++)if(tile(tx,yy)==='L'){P.hang=1;P.hgx=tx*T+12;P.vy=0;P.vx=0;P.swing=0;sfx('mount');burst(P.hgx,P.y,'#7ad35e',5,60);break}}
   if(P.hang){
@@ -666,9 +670,10 @@ function stepPlayer(dt){
    if(J)P.vy=Math.max(P.vy-2800*dt,-280);
    P.vy=Math.min(P.vy+700*dt,260);
    if(J&&P.jet>0&&Math.random()<.6)parts.push({x:P.x+(P.face>0?0:16),y:P.y+18,vx:(Math.random()-.5)*40,vy:160,life:.25,c:Math.random()<.5?'#ffcf3f':'#ff6f59'});
-   if(P.mount==='tuc'){P.fly-=dt;if(P.fly<=0){dropMount();say('Tchau, tucano!',P.x+8,P.y-14)}}
+   if(P.mount==='tuc'||P.mount==='nave'){P.fly-=dt;if(P.fly<=0){const k=P.mount;dropMount();say(k==='nave'?'A nave voltou para o espaço!':'Tchau, tucano!',P.x+8,P.y-14)}}
+   if(P.mount==='nave'&&Math.random()<.5)parts.push({x:P.x+8-P.face*18,y:P.y+P.h-9,vx:-P.face*90,vy:(Math.random()-.5)*30,life:.25,c:Math.random()<.5?'#ffcf3f':'#ff6f59'});
   }else{
-   if(P.buf>0&&P.coy>0){P.vy=-(P.mola>0?820:FORM[P.form].jp)*(1+.05*(UPG.pulo||0));P.buf=0;P.coy=0;sfx(P.mola>0?'boing':'jump');if(P.mola>0)for(let i=0;i<5;i++)parts.push({x:P.x+8+(Math.random()-.5)*14,y:P.y+P.h,vx:(Math.random()-.5)*120,vy:-40-Math.random()*60,life:.5,c:i%2?'#ffd23f':'#fff'});burst(P.x+8,P.y+P.h,P.mola>0?'#8ee35f':'rgba(255,255,255,.8)',6,70)}
+   if(P.buf>0&&P.coy>0){P.vy=-(P.mola>0?820:P.mount==='car'?700:FORM[P.form].jp)*(1+.05*(UPG.pulo||0));P.buf=0;P.coy=0;sfx(P.mola>0?'boing':'jump');if(P.mola>0)for(let i=0;i<5;i++)parts.push({x:P.x+8+(Math.random()-.5)*14,y:P.y+P.h,vx:(Math.random()-.5)*120,vy:-40-Math.random()*60,life:.5,c:i%2?'#ffd23f':'#fff'});burst(P.x+8,P.y+P.h,P.mola>0?'#8ee35f':'rgba(255,255,255,.8)',6,70)}
    else if(P.buf>0&&P.mount==='cap'&&P.air<1){P.air++;P.vy=-(P.mola>0?720:600);P.buf=0;sfx('jump');burst(P.x+8,P.y+P.h,'#c08a55',8,90)}
    let g=1900;if(P.vy<0&&!J&&!(P.swing>0)&&P.form!=='leao')g*=2.4;
    P.vy=Math.min(P.vy+g*dt,950);
@@ -700,7 +705,7 @@ function stepPlayer(dt){
    if(m.gone||m.cool>0)continue;
    if(P.x<m.x+m.w&&P.x+P.w>m.x&&P.y<m.y+m.h+4&&P.y+P.h>m.y){
     P.mount=m.k;M.mounts.splice(i,1);sfx('mount');burst(pcx,pcy,'#ffcf3f',12,140);
-    if(m.k==='tuc'){P.fly=TUC_TIME;P.vy=-200;say('Voa, tucano!',pcx,P.y-16)}else{P.vy=-250;say('Cavalinho!',pcx,P.y-16)}
+    if(m.k==='tuc'){P.fly=TUC_TIME;P.vy=-200;say('Voa, tucano!',pcx,P.y-16)}else if(m.k==='nave'){P.fly=NAVE_TIME;P.vy=-200;sfx('zap');say('Nave espacial! X atira laser',pcx,P.y-16)}else if(m.k==='car'){P.vy=-200;say('Vrum vrum! X dá turbo',pcx,P.y-16)}else{P.vy=-250;say('Cavalinho!',pcx,P.y-16)}
     break}}}
   for(const c of M.cps)if(!c.on&&P.x>c.x*T){c.on=1;cp={x:c.x*T+4,y:13*T-PT.h};sfx('cp');burst(c.x*T+12,12*T,'#ffcf3f',10,120);say('Bandeira! Se cair, volta daqui',c.x*T+12,12*T-30)}
   if(!M.arena&&M.boss.hp>0&&P.x>(M.A+2)*T){M.arena=true;cp={x:(M.A+1)*T,y:13*T-P.h};sfx('boss');shake=.5;say(BN[M.boss.k]+'!',P.x+8,P.y-20)}
@@ -716,7 +721,7 @@ function step(dt){
  if(M.flagOn)M.flagH=Math.min(1,M.flagH+dt*.8);
  if(M.nextBossT>0){M.nextBossT-=dt;if(M.nextBossT<=0&&M.bq.length){M.boss=makeBoss(M.bq.shift(),M.A);sfx('roar');shake=.8;say(BN[M.boss.k]+'!',M.A*T+VW/2,13*T-160)}}
  for(let i=M.mounts.length-1;i>=0;i--){const m=M.mounts[i];m.t+=dt;
-  if(m.k==='cap'){m.cool=Math.max(0,m.cool-dt);if(m.cool<=0)m.vx*=Math.max(0,1-dt*6);m.vy=Math.min(m.vy+1900*dt,900);move(m,dt);if(m.hx)m.vx=-m.vx;if(m.y>H*T+40)M.mounts.splice(i,1)}
+  if(m.k==='cap'||m.k==='car'){m.cool=Math.max(0,m.cool-dt);if(m.cool<=0)m.vx*=Math.max(0,1-dt*6);m.vy=Math.min(m.vy+1900*dt,900);move(m,dt);if(m.hx)m.vx=-m.vx;if(m.y>H*T+40)M.mounts.splice(i,1)}
   else if(m.gone){m.y-=90*dt;m.x+=m.face*110*dt;if(m.y<-40)M.mounts.splice(i,1)}
   else m.y=m.hy+Math.sin(m.t*3)*5;
  }
@@ -1335,6 +1340,23 @@ function drawHelperBody(ch,now,run,ph,vx,on,shotT){
 }
 function drawHelper(h,now){if(!h||!M||state==='title')return;const sv=P;P=h;try{drawPlayer(now)}finally{P=sv}
  cx.font='8px "Lilita One",Nunito,sans-serif';cx.textAlign='center';cx.textBaseline='middle';txt(HN[h.ch]||'',Math.round(h.x)+8,Math.round(h.y)-(h.mount?20:10));cx.textAlign='left'}
+// carrinho: origem no chão, no meio, olhando para a direita
+function drawCar(t,move){const sp=move?t*22:0,b=move?Math.sin(t*34)*.4:0;cx.save();cx.translate(0,b);ol(.9);
+ cx.fillStyle=lg(-15,-3,'#ff6a5a','#c7342a');cx.beginPath();cx.moveTo(-16,-4);cx.lineTo(-16,-11.5);cx.quadraticCurveTo(-15.5,-13.5,-12.5,-13.5);cx.lineTo(4,-13.5);cx.quadraticCurveTo(8,-12.6,12,-12);cx.quadraticCurveTo(17,-11.2,17,-7.5);cx.lineTo(17,-4);cx.closePath();fs();
+ cx.strokeStyle=OL;cx.lineWidth=2.8;cx.beginPath();cx.moveTo(4.5,-13.4);cx.lineTo(8.2,-19.4);cx.stroke();cx.strokeStyle='#bfe9ff';cx.lineWidth=1.6;cx.stroke();
+ cx.fillStyle='#fff';cx.fillRect(-15,-9.6,31,1.5);ol(.6);el(-9,-7.2,2.6,2.6,'#fff',1);cx.fillStyle='#c7342a';cx.font='800 3.6px Nunito,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('1',-9,-7);cx.textAlign='left';
+ el(16.2,-8.6,1.3,1.5,'#ffe680',1);el(-15.6,-8.6,.9,1.4,'#ffb0a0',1);
+ for(const wx of[-9.5,10]){ol(.9);el(wx,-4,4.8,4.8,'#2a2a30',1);el(wx,-4,2.2,2.2,'#c9d1da',1);cx.strokeStyle='#2a2a30';cx.lineWidth=.9;cx.beginPath();cx.moveTo(wx+Math.cos(sp)*2,-4+Math.sin(sp)*2);cx.lineTo(wx-Math.cos(sp)*2,-4-Math.sin(sp)*2);cx.stroke()}
+ cx.restore()}
+// nave espacial: origem embaixo, no meio, olhando para a direita
+function drawNave(t,on){const fl=5+Math.sin(t*40)*2,f=on?1.2:.7;
+ cx.fillStyle='#ffcf3f';cx.beginPath();cx.moveTo(-15,-10);cx.lineTo(-15-fl*2*f,-7);cx.lineTo(-15,-4);cx.closePath();cx.fill();
+ cx.fillStyle='#ff6f59';cx.beginPath();cx.moveTo(-15,-9);cx.lineTo(-15-fl*1.1*f,-7);cx.lineTo(-15,-5);cx.closePath();cx.fill();
+ ol(.9);cx.fillStyle='#e2483d';cx.beginPath();cx.moveTo(-12,-11);cx.lineTo(-18,-17);cx.lineTo(-7,-11);cx.closePath();fs();cx.beginPath();cx.moveTo(-12,-3);cx.lineTo(-18,3);cx.lineTo(-7,-3);cx.closePath();fs();
+ cx.fillStyle=lg(-12,-2,'#ffffff','#b9c6d6');cx.beginPath();cx.moveTo(-15,-11.5);cx.lineTo(7,-11.5);cx.quadraticCurveTo(18,-10,21,-7);cx.quadraticCurveTo(18,-4,7,-2.5);cx.lineTo(-15,-2.5);cx.closePath();fs();
+ cx.fillStyle='#e2483d';cx.beginPath();cx.moveTo(13,-10.3);cx.quadraticCurveTo(18.4,-9.4,21,-7);cx.quadraticCurveTo(18.4,-4.6,13,-3.7);cx.closePath();fs();
+ cx.fillStyle='#3a86ff';cx.fillRect(-11,-8,13,2);el(8,-7,2.2,2.2,'#7fd3ff',1);el(7.4,-7.6,.7,.6,'#fff');
+ el(-13,-12.2,1,1,Math.sin(t*8)>0?'#7dff9a':'#ff6f59',1)}
 function drawBanana(x,y,a){cx.save();cx.translate(x,y);cx.rotate(a);ol(.7);cx.fillStyle=lg(-6,6,'#fff07a','#f2c21a');cx.beginPath();cx.moveTo(-6,-4);cx.quadraticCurveTo(-5,6,7,5);cx.quadraticCurveTo(8.2,3.6,6.4,3);cx.quadraticCurveTo(-2,3,-3.8,-5);cx.closePath();fs();cx.fillStyle='#6b4a2b';cx.fillRect(-6.6,-6.4,1.8,2.4);cx.restore()}
 function drawWatch(){ol(.8);cx.fillStyle='#2a2f3a';rr(-2.5,-8,5,16,1.5,1);el(0,0,6,6,'#3a3f4a',1);el(0,0,4.4,4.4,'#7dff9a');cx.fillStyle='#1a5a2a';cx.beginPath();cx.moveTo(-2.4,-2.4);cx.lineTo(2.4,2.4);cx.lineTo(2.4,-2.4);cx.lineTo(-2.4,2.4);cx.closePath();cx.fill()}
 function drawBubble(x,y,r,a){
@@ -1390,6 +1412,10 @@ function drawPlayer(now){
  cx.save();cx.translate(x+8,y);if(P.dead)cx.rotate((1.3-P.dead)*8);cx.scale(f,1);
  if(P.mount==='cap'){cx.save();cx.translate(-1,P.h);drawCap(now,Math.abs(P.vx)>20&&P.on);cx.restore();cx.save();cx.translate(-3,-12);drawRider(now,1);cx.restore()}
  else if(P.mount==='tuc'){cx.save();cx.translate(-1,18);drawTuc(now,P.jh);cx.restore();cx.save();cx.translate(-3,-8);drawRider(now,1);cx.restore()}
+ else if(P.mount==='car'){cx.save();cx.translate(-3,0);drawRider(now,1);cx.restore();cx.save();cx.translate(0,P.h);drawCar(now,Math.abs(P.vx)>20&&P.on);cx.restore();
+  if(P.dash>0){cx.strokeStyle='rgba(255,255,255,.85)';cx.lineWidth=1.2;for(let i=0;i<3;i++){cx.beginPath();cx.moveTo(-20-i*3,P.h-12+i*4);cx.lineTo(-32-i*3,P.h-12+i*4);cx.stroke()}}}
+ else if(P.mount==='nave'){cx.save();cx.translate(-4,-3);drawRider(now,1);cx.restore();cx.save();cx.translate(0,P.h-2);drawNave(now,P.jh);cx.restore();
+  cx.fillStyle='rgba(190,235,255,.22)';cx.strokeStyle='rgba(255,255,255,.75)';cx.lineWidth=1;cx.beginPath();cx.arc(-3,P.h-13,11.5,Math.PI,0);cx.fill();cx.stroke()}
  else if(P.form==='onca'){if(P.dash>0){cx.save();cx.globalAlpha=.25;cx.translate(-10,0);drawOnca(now,1,1);cx.translate(-9,0);cx.globalAlpha=.12;drawOnca(now,1,1);cx.restore()}drawOnca(now,Math.abs(P.vx)>20&&P.on,P.dash>0)}
  else if(P.form==='arara')drawArara(now,P.jh||!P.on);
  else if(P.form==='tatu')drawTatu(now,Math.abs(P.vx)>20&&P.on,P.roll>0,P.rang);
@@ -1437,6 +1463,8 @@ function icon(k){
  else if(k==='sword'){cx.save();cx.scale(.55,.55);cx.translate(-4,0);drawSwordfishFoe(0);cx.restore()}
  else if(k==='snake'){ol(.8);cx.fillStyle=lg(-2,11,'#4f9e3a','#1f5a24');cx.beginPath();cx.ellipse(0,8,11,3.6,0,0,7);fs();cx.beginPath();cx.ellipse(-1,3,8,3.2,0,0,7);fs();cx.strokeStyle=OL;cx.lineWidth=5;cx.lineCap='round';cx.beginPath();cx.moveTo(-3,1);cx.quadraticCurveTo(-5,-7,2,-7);cx.stroke();cx.strokeStyle='#4f9e3a';cx.lineWidth=3.6;cx.stroke();cx.fillStyle='#5fb548';cx.beginPath();cx.ellipse(5,-7,6.5,4,0,0,7);fs();el(6.5,-8.4,1.4,1.2,'#ffe14a');cx.fillStyle='#111';cx.fillRect(6.2,-9.5,.6,2.2);cx.strokeStyle='#e2303a';cx.lineWidth=.8;cx.beginPath();cx.moveTo(11,-6);cx.lineTo(14,-6);cx.stroke()}
  else if(k==='octo'){cx.lineCap='round';for(let i=0;i<5;i++){cx.strokeStyle='#b83a7a';cx.lineWidth=2.4;cx.beginPath();cx.moveTo(-6+i*3,2);cx.quadraticCurveTo(-8+i*4,7,-9+i*4.5,11);cx.stroke()}ol(.8);cx.fillStyle=lg(-10,4,'#e0559a','#8a2a6a');cx.beginPath();cx.ellipse(0,-3,10,8,0,0,7);fs();el(-3.5,-2,2.4,2.8,'#fff',1);el(3.5,-2,2.4,2.8,'#fff',1);el(-3,-1.6,1.1,1.5,'#111');el(4,-1.6,1.1,1.5,'#111')}
+ else if(k==='car'){cx.save();cx.scale(.6,.6);cx.translate(0,9);drawCar(0,0);cx.restore()}
+ else if(k==='nave'){cx.save();cx.scale(.6,.6);cx.translate(-2,7);drawNave(0,1);cx.restore()}
  else if(k==='tuc'){cx.save();cx.scale(.58,.58);cx.translate(-4,3);drawTuc(0,0);cx.restore()}
  else if(k==='ant'){cx.save();cx.scale(.85,.85);cx.translate(-1,7);drawAnt(0);cx.restore()}
  else if(k==='dino'){cx.save();cx.scale(.72,.72);cx.translate(-1,15);drawDino(0,0,0,DINO);cx.restore()}
@@ -1460,9 +1488,11 @@ function drawItems(now){
 
 function drawMounts(now){
  for(const m of M.mounts){if(m.x<camX-40||m.x>camX+VW+40)continue;
-  if(m.k==='cap')shadow(m.x+11,24,m.y+m.h);else if(!m.gone)shadow(m.x+11,18,m.y+18);
+  if(m.k==='cap')shadow(m.x+11,24,m.y+m.h);else if(m.k==='car')shadow(m.x+15,30,m.y+m.h);else if(!m.gone)shadow(m.x+11,18,m.y+18);
   cx.save();
   if(m.k==='cap'){cx.translate(m.x+11,m.y+m.h);cx.scale(m.face||1,1);if(m.cool>0)cx.globalAlpha=.6+Math.sin(now*20)*.3;drawCap(now,Math.abs(m.vx||0)>20)}
+  else if(m.k==='car'){cx.translate(m.x+15,m.y+m.h);cx.scale(m.face||1,1);if(m.cool>0)cx.globalAlpha=.6+Math.sin(now*20)*.3;drawCar(now,Math.abs(m.vx||0)>20)}
+  else if(m.k==='nave'){cx.translate(m.x+11,m.y+14);cx.scale(m.face||1,1);drawNave(now,!!m.gone)}
   else{cx.translate(m.x+11,m.y+9);cx.scale(m.face||1,1);drawTuc(now,!!m.gone)}
   cx.restore();
   if(!m.gone&&m.cool<=0){cx.font='11px "Lilita One",sans-serif';cx.textAlign='center';cx.textBaseline='alphabetic';txt('Monte!',m.x+11,m.y-12+Math.sin(now*4)*2);cx.textAlign='left'}
@@ -1601,6 +1631,8 @@ function hudPowers(){
  const list=[];
  if(bud.on)list.push(['lumi',-1]);
  if(P.mount==='tuc')list.push(['tuc',P.fly/TUC_TIME]);
+ if(P.mount==='nave')list.push(['nave',P.fly/NAVE_TIME]);
+ if(P.mount==='car')list.push(['car',-1]);
  if(P.mount==='cap')list.push(['cap',-1]);
  if(P.shield)list.push(['esc',-1]);
  for(const k of['espada','mag','mola','jet'])if(P[k]>0)list.push([k,Math.min(1,P[k]/ITEM[k].d)]);
@@ -1628,7 +1660,7 @@ function draw(now){
  drawTiles(th,now);underBand(th);drawTeam(now);decor(th,now);drawFlags(now);drawCoins(now);drawItems(now);drawMounts(now);drawEnemies(now);drawBoss(now);
  for(const s of M.shots){const cc=s.c==='ink'?['rgba(120,60,140,1)','rgba(50,10,60,.9)','rgba(50,10,60,0)']:s.c==='venom'?['rgba(250,255,200,1)','rgba(170,220,40,.9)','rgba(170,220,40,0)']:['rgba(220,255,230,1)','rgba(109,255,176,.9)','rgba(109,255,176,0)'];const rg=cx.createRadialGradient(s.x,s.y,1,s.x,s.y,9);rg.addColorStop(0,cc[0]);rg.addColorStop(.4,cc[1]);rg.addColorStop(1,cc[2]);cx.fillStyle=rg;cx.beginPath();cx.arc(s.x,s.y,9,0,7);cx.fill()}
  for(const b of M.bub)drawBubble(b.x,b.y,b.r);
- for(const f of M.fea){cx.save();cx.translate(f.x,f.y);cx.scale(f.vx<0?-1:1,1);ol(.6);cx.fillStyle='#2a6fd6';cx.beginPath();cx.ellipse(0,0,6,1.8,0,0,7);fs();cx.fillStyle='#ffd23f';cx.beginPath();cx.ellipse(-2,0,3,1.1,0,0,7);cx.fill();cx.fillStyle='#e2302b';cx.beginPath();cx.ellipse(3,0,2,1,0,0,7);cx.fill();cx.restore()}
+ for(const f of M.fea){if(f.k==='las'){const d=f.vx<0?-1:1;cx.strokeStyle='rgba(120,255,170,.45)';cx.lineWidth=5;cx.lineCap='round';cx.beginPath();cx.moveTo(f.x-d*12,f.y);cx.lineTo(f.x,f.y);cx.stroke();cx.strokeStyle='#eafff0';cx.lineWidth=2;cx.stroke();continue}cx.save();cx.translate(f.x,f.y);cx.scale(f.vx<0?-1:1,1);ol(.6);cx.fillStyle='#2a6fd6';cx.beginPath();cx.ellipse(0,0,6,1.8,0,0,7);fs();cx.fillStyle='#ffd23f';cx.beginPath();cx.ellipse(-2,0,3,1.1,0,0,7);cx.fill();cx.fillStyle='#e2302b';cx.beginPath();cx.ellipse(3,0,2,1,0,0,7);cx.fill();cx.restore()}
  for(const b of M.ban)drawBanana(b.x,b.y,b.t*18);
  for(const r of M.roar){const k=r.t/.5;for(let j=0;j<3;j++){const rad=12+k*120-j*16;if(rad<=4)continue;cx.globalAlpha=Math.max(0,(1-k))*(.9-j*.25);cx.strokeStyle=j%2?'#ffe08a':'#ffffff';cx.lineWidth=3-j*.6;cx.beginPath();cx.arc(r.x,r.y,rad,0,7);cx.stroke()}}cx.globalAlpha=1;
  drawPlayer(now);drawFamily(now);if(HL)drawHelper(HL,now);
@@ -1702,6 +1734,8 @@ const DEX=[
  ['gun','Arma de bolhas','Aperte X (ou o botão ◯). O inimigo fica preso na bolha, sai voando e cai quando ela estoura.'],
  ['lumi','Lumi, o vaga-lume','Seu amiguinho. Se você levar uma batida, ele se sacrifica para te salvar. O pote de vaga-lume traz ele de volta ou dá uma vida extra.'],
  ['cap','Cavalinho','Monte nele: corre mais, tem pulo duplo e derruba inimigos. Se levar dano, ele foge e você não perde vida.'],
+ ['car','Carrinho','Monte e acelere: corre muito e atropela os bichos. Com X dá um turbo. Se levar uma batida, o carrinho escapa e você não perde vida.'],
+ ['nave','Nave espacial','Voa por 12 segundos (segure pular para subir) e atira laser com X. Aparece no Céu da Arara e na Noite.'],
  ['tuc','Tucano','Monte e voe! Segure pular para subir. Voa por 8 segundos.'],
  ['jet','Jetpack','Voe por 6 segundos. Segure pular para subir.'],
  ['mag','Ímã','Puxa as moedas por perto durante 12 segundos.'],
@@ -1736,7 +1770,7 @@ function menuMain(){if(window.__swPending&&!NET.peer){location.reload();return}s
  ${NET.role==='host'&&NET.peer?`<button class="alt" data-a="online">Sala ${esc(NET.code)} aberta · ver</button>`:''}
  <button class="alt" data-a="cfg">Configurações</button>
  <button class="alt" data-a="criar">Modo criativo · em breve</button></div>
- <p class="mut" id="mmsg"></p><p class="mut" style="font-size:13px">versão 1.3.1</p>`,
+ <p class="mut" id="mmsg"></p><p class="mut" style="font-size:13px">versão 1.4</p>`,
  {cont:()=>{score=sv.score|0;lives=sv.lives|0||3;conts=sv.conts!=null?sv.conts|0:3;bud.on=true;if(COARSE)goFull();startLevel(Math.min(sv.lvl|0,LV.length-1))},
   solo:()=>{if(COARSE)goFull();newGame()},online:menuOnline,cfg:menuCfg,shop:()=>menuShop(),
   criar:()=>{$('mmsg').textContent='O modo criativo vem na próxima versão: você vai montar suas próprias fases com blocos, moedas e bichos.'}})}
