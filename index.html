@@ -339,10 +339,28 @@ function move(e,dt){
 }
 const hit=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 
-let AC=null;
-function audio(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
+let AC=null,MG=null;
+// áudio: liga no primeiro toque (celular exige um gesto) e toca mesmo com o iPhone no silencioso
+function audio(){try{
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=1;const cp=AC.createDynamicsCompressor();MG.connect(cp);cp.connect(AC.destination);
+  const b=AC.createBuffer(1,1,22050),sb=AC.createBufferSource();sb.buffer=b;sb.connect(AC.destination);sb.start(0)}
+ if(AC.state!=='running')AC.resume().catch(()=>{});
+}catch(e){}}
+for(const ev of['pointerup','touchend','click','keydown'])addEventListener(ev,audio,{capture:true,passive:true});
+document.addEventListener('visibilitychange',()=>{try{if(AC){if(document.hidden)AC.suspend();else AC.resume().catch(()=>{})}}catch(e){}});
+// música de fundo (melodia original, em loop)
+const MEL=[3,null,7,10,12,10,7,null,8,null,7,5,3,null,5,null,3,null,7,10,15,12,10,null,8,7,5,7,3,null,null,null,
+ 5,null,8,12,10,null,8,7,5,null,3,5,7,null,null,null,3,null,7,10,12,15,12,10,8,10,7,5,3,null,null,null];
+const BASS=[-21,-14,-21,-14,-16,-9,-16,-9,-21,-14,-21,-14,-16,-14,-21,-21,-16,-9,-16,-9,-21,-14,-21,-14,-21,-14,-16,-9,-14,-14,-21,-21];
+let musT=0,musI=0;
+function note(n,t,d,type,v){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=440*Math.pow(2,n/12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g);g.connect(MG);o.start(t);o.stop(t+d+.03)}
+setInterval(()=>{try{if(!AC||AC.state!=='running'||muted||state!=='play')return;const sp=60/138/2;
+ if(musT<AC.currentTime)musT=AC.currentTime+.06;
+ while(musT<AC.currentTime+.3){const m=MEL[musI%MEL.length];if(m!=null)note(m,musT,sp*1.6,'square',.035);if(musI%2===0)note(BASS[(musI>>1)%BASS.length],musT,sp*1.9,'triangle',.09);musT+=sp;musI++}
+}catch(e){}},70);
 const SF={swim:[300,520,.09,'sine'],slash:[900,260,.13,'sawtooth'],hiss:[2600,1400,.4,'sawtooth'],dizzy:[900,300,.5,'triangle'],morph:[300,1300,.35,'square'],dash:[180,760,.2,'sawtooth'],feather:[1300,900,.07,'triangle'],roll:[160,440,.32,'square'],shoot:[620,1150,.09,'sine'],pop:[1400,260,.12,'triangle'],trap:[380,950,.22,'sine'],save:[520,1560,.5,'triangle'],life:[660,1320,.35,'square'],jump:[420,760,.12,'square'],coin:[900,1500,.09,'triangle'],stomp:[260,80,.14,'square'],die:[480,70,.55,'sawtooth'],win:[520,1200,.45,'triangle'],cp:[600,900,.2,'triangle'],item:[500,1400,.25,'square'],mount:[300,900,.22,'triangle'],hurt:[300,120,.25,'sawtooth'],flap:[200,320,.06,'triangle'],boss:[160,60,.5,'sawtooth'],roar:[140,50,.8,'sawtooth'],zap:[900,200,.22,'square'],boom:[220,40,.4,'sawtooth']};
-function sfx(k){if(muted||!AC)return;try{const s=SF[k],o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=s[3];o.frequency.setValueAtTime(s[0],t);o.frequency.exponentialRampToValueAtTime(s[1],t+s[2]);g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+s[2]);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+s[2]+.03)}catch(e){}}
+function sfx(k){if(muted||!AC)return;try{const s=SF[k],o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=s[3];o.frequency.setValueAtTime(s[0],t);o.frequency.exponentialRampToValueAtTime(s[1],t+s[2]);g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+s[2]);o.connect(g);g.connect(MG);o.start(t);o.stop(t+s[2]+.03)}catch(e){}}
 
 function burst(x,y,c,n,sp){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=sp*(.4+Math.random()*.6);parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-sp*.3,life:.5+Math.random()*.4,c})}}
 function say(s,x,y){floats.push({s,x,y,life:1.2})}
