@@ -781,7 +781,7 @@ function saveBest(){try{saveShop()}catch(e){}if(score>best){best=score;try{local
 function levelClear(){
  const bonus=Math.max(0,Math.round((300-time)*10));score+=bonus;sfx('win');saveBest();
  const s=Math.floor(time);
- if(lvl<LV.length-1){state='clear';showOv('Fase concluída!',`${LV[lvl].boss?'Você venceu '+BN[[].concat(LV[lvl].boss).slice(-1)[0]]+'!':'Você atravessou a '+LV[lvl].name+'!'} Falta${LV.length-1-lvl>1?'m':''} ${LV.length-1-lvl} fase${LV.length-1-lvl>1?'s':''} até o colégio. ${coinsGot} moedas · ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} · bônus +${bonus}. Pontuação: ${score}.`,'Próxima fase',()=>startLevel(lvl+1),'Lojinha',()=>menuShop(()=>startLevel(lvl+1)))}
+ if(lvl<LV.length-1){if(NET.role!=='guest')try{localStorage.setItem('tutui-save',JSON.stringify({lvl:lvl+1,score,lives}))}catch(e){}state='clear';showOv('Fase concluída!',`${LV[lvl].boss?'Você venceu '+BN[[].concat(LV[lvl].boss).slice(-1)[0]]+'!':'Você atravessou a '+LV[lvl].name+'!'} Falta${LV.length-1-lvl>1?'m':''} ${LV.length-1-lvl} fase${LV.length-1-lvl>1?'s':''} até o colégio. ${coinsGot} moedas · ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} · bônus +${bonus}. Pontuação: ${score}.`,'Próxima fase',()=>startLevel(lvl+1),'Lojinha',()=>menuShop(()=>startLevel(lvl+1)))}
  else{state='win';showOv('Chegou ao colégio!',`Tutui passou pelos cipós e pela savana, venceu a Formiga Rainha, o Polvo Gigante, o T-Rex, a Nave-mãe e a Sucuri Gigante e chegou bem na hora do sinal. O papai e a mamãe estavam na porta esperando por ele. Pontuação final: ${score}. Recorde: ${best}.`,'Jogar de novo',newGame);ovM.hidden=false}
 }
 function gameOver(){state='over';saveBest();showOv('Fim de jogo',`Você chegou à fase ${lvl+1} (${LV[lvl].name}) com ${score} pontos. Recorde: ${best}.`,'Tentar de novo',newGame);ovM.hidden=false}
@@ -1690,7 +1690,7 @@ menuEl.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!
 function showMenu(html,acts){menuEl.innerHTML=html;menuActs=acts||{};menuEl.hidden=false;ov.hidden=true}
 function hideMenu(){menuEl.hidden=true}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-function menuMain(){state='title';hideOv();let sv=null;try{sv=JSON.parse(localStorage.getItem('tutui-save')||'null')}catch(e){}
+function menuMain(){if(window.__swPending&&!(NET.conn&&NET.conn.open)){location.reload();return}state='title';hideOv();let sv=null;try{sv=JSON.parse(localStorage.getItem('tutui-save')||'null')}catch(e){}
  showMenu(`<h2>Tutui: rumo ao colégio</h2><p>O Tutui está atrasado para a aula! Vire bicho com o boné mágico e chegue ao colégio.</p>
  <div class="mcol">${sv&&sv.lvl>0&&sv.lives>0?`<button class="big" data-a="cont">Continuar da fase ${sv.lvl+1}</button>`:''}
  <button class="big" data-a="solo">${sv&&sv.lvl>0?'Começar do início':'Jogar sozinho'}</button>
@@ -1698,7 +1698,7 @@ function menuMain(){state='title';hideOv();let sv=null;try{sv=JSON.parse(localSt
  <button class="big b3" data-a="shop">Lojinha · ${WAL} moedas</button>
  <button class="alt" data-a="cfg">Configurações</button>
  <button class="alt" data-a="criar">Modo criativo · em breve</button></div>
- <p class="mut" id="mmsg"></p><p class="mut" style="font-size:13px">versão 1.1</p>`,
+ <p class="mut" id="mmsg"></p><p class="mut" style="font-size:13px">versão 1.1.1</p>`,
  {cont:()=>{score=sv.score|0;lives=sv.lives|0||3;bud.on=true;if(COARSE)goFull();startLevel(Math.min(sv.lvl|0,LV.length-1))},
   solo:()=>{if(COARSE)goFull();newGame()},online:menuOnline,cfg:menuCfg,shop:()=>menuShop(),
   criar:()=>{$('mmsg').textContent='O modo criativo vem na próxima versão: você vai montar suas próprias fases com blocos, moedas e bichos.'}})}
@@ -1745,6 +1745,7 @@ function menuShop(after){saveShop();const lbl=after?'Próxima fase':'Voltar';
  for(const c of menuEl.querySelectorAll('canvas[data-ic]')){cx=c.getContext('2d');cx.setTransform(3.8,0,0,3.8,0,0);cx.translate(12.6,12.6);try{if(c.dataset.ic==='heart'){cx.fillStyle='#ff6f59';cx.save();cx.scale(1.5,1.5);heart(0,-3.5);cx.restore()}else icon(c.dataset.ic)}catch(e){}cx=cx0}
  for(const c of menuEl.querySelectorAll('canvas[data-kid]')){cx=c.getContext('2d');cx.setTransform(3.6,0,0,3.6,0,0);cx.translate(15,2.5);KP=ROUPAS[+c.dataset.kid].p;try{drawKid(0,0)}catch(e){}KP=KPT;cx=cx0}}
 
+window.__canReload=()=>state==='title'&&!(NET.conn&&NET.conn.open);
 const NET={role:null,peer:null,conn:null,code:'',gen:-1,tS:0,ch:'pai',to:0,sq:[],jn:0,fn:0,qn:0,qsn:0,qs:null,dirty:0};let HL=null;
 function mkHelper(ch){const h=JSON.parse(PDEF);Object.assign(h,{ch,x:PT.x-14,y:PT.y,inv:2});return h}
 function loadPeer(){return new Promise((ok,no)=>{if(window.Peer)return ok();const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js';sc.onload=ok;sc.onerror=()=>no(new Error('net'));document.head.appendChild(sc)})}
@@ -1820,6 +1821,6 @@ try{hot&&hot.snapshot&&hot.snapshot(()=>({lvl,score,lives}))}catch(e){}
 if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data||{});
 }
 </script>
-<script>if('serviceWorker' in navigator&&isSecureContext){const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}))}</script>
+<script>if('serviceWorker' in navigator&&isSecureContext){const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;if(window.__canReload&&window.__canReload())location.reload();else window.__swPending=true}});addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}))}</script>
 </body>
 </html>
