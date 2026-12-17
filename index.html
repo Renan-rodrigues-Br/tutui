@@ -303,7 +303,7 @@ const TUC_TIME=8;
 const FORM={tito:{n:'Tutui',sp:210,jp:640},onca:{n:'Onça',sp:290,jp:700},arara:{n:'Arara',sp:200,jp:600},tatu:{n:'Tatu',sp:230,jp:600},macaco:{n:'Macaco',sp:230,jp:680},leao:{n:'Leão',sp:260,jp:780}};
 const ORDER=['tito','onca','arara','tatu','macaco','leao'];
 
-let levelGen=0,M,lvl=0,score=0,lives=3,coinsGot=0,time=0,state='title',camX=0,camY=90,muted=false,musicOff=false,best=0,cp=null,shake=0;
+let conts=3,levelGen=0,M,lvl=0,score=0,lives=3,coinsGot=0,time=0,state='title',camX=0,camY=90,muted=false,musicOff=false,best=0,cp=null,shake=0;
 let P={form:'tito',fcd:0,wcd:0,dash:0,roll:0,rang:0,cool:0,shotT:0,x:0,y:0,w:16,h:26,vx:0,vy:0,on:false,face:1,coy:0,buf:0,anim:0,dead:0,air:0,mount:null,fly:0,mag:0,mola:0,jet:0,shield:0,inv:0};
 const PT=P,PDEF=JSON.stringify(P);
 const parts=[],floats=[];
@@ -362,9 +362,10 @@ function build(L0){
  const en=L.enemies.map(([x,y,k])=>k==='ufo'?mkEnemy(k,x*T,(y+1)*T):mkEnemy(k,x*T+2,(y+1)*T));
  const mounts=L.mounts.map(([k,x])=>k==='cap'?{k,x:x*T,y:13*T-18,w:22,h:18,vx:0,vy:0,on:false,cool:0,t:0,face:1}:{k,x:x*T,y:10*T,w:22,h:18,hy:10*T,cool:0,t:Math.random()*6,face:1,gone:0});
  const items=L.items.map(([k,x,y])=>({k,x:x*T+T/2,y:y*T+T/2,got:0}));
+ const cps=[];for(let x=24;x<L.W-8;x+=28){let c=x;while(c<x+10&&!(g[13][c]==='#'&&g[12][c]==='.'&&g[11][c]==='.'))c++;if(c<x+10)cps.push({x:c,on:0})}
  let mid=Math.floor(L.W/2);
  while(mid<L.W-8&&!(g[13][mid]==='#'&&g[12][mid]==='.'&&g[11][mid]==='.'))mid++;
- return{g,coins,en,mounts,items,W,A,flag:(W-3)*T,mid,boss:L.boss?makeBoss([].concat(L.boss)[0],A):{k:'none',hp:0,max:1,dead:0,t:0,inv:0,stT:0,x:0,y:0,w:0,h:0},bq:L.boss?[].concat(L.boss).slice(1):[],nextBossT:0,sweep:null,water:L.water||null,arena:false,shots:[],bub:[],fea:[],ban:[],roar:[],flagOn:!L.boss,flagH:L.boss?0:1,hintT:0,team,dad:L.dad?{st:'wait',trig:L.dad.trig,end:L.dad.gx+L.dad.n+1,x:0,y:0,t:0,face:1}:null,mom:L.mom?{x:L.mom*T,st:'wait'}:null};
+ return{g,coins,en,mounts,items,W,A,flag:(W-3)*T,mid,cps,boss:L.boss?makeBoss([].concat(L.boss)[0],A):{k:'none',hp:0,max:1,dead:0,t:0,inv:0,stT:0,x:0,y:0,w:0,h:0},bq:L.boss?[].concat(L.boss).slice(1):[],nextBossT:0,sweep:null,water:L.water||null,arena:false,shots:[],bub:[],fea:[],ban:[],roar:[],flagOn:!L.boss,flagH:L.boss?0:1,hintT:0,team,dad:L.dad?{st:'wait',trig:L.dad.trig,end:L.dad.gx+L.dad.n+1,x:0,y:0,t:0,face:1}:null,mom:L.mom?{x:L.mom*T,st:'wait'}:null};
 }
 
 const tile=(tx,ty)=>tx<0||tx>=M.W?'#':ty<0||ty>=H?'.':M.g[ty][tx];
@@ -434,7 +435,7 @@ const bud={on:true,x:0,y:0,t:0};
 function place(x,y){if(P===PT){bud.x=x;bud.y=y-20}Object.assign(P,{hang:0,hangCd:0,swing:0,roarT:0,espada:0,slash:0,form:'tito',fcd:0,wcd:0,dash:0,roll:0,cool:0,shotT:0,x,y,vx:0,vy:0,dead:0,on:false,face:1,buf:0,coy:0,air:0,mount:null,fly:0,mag:0,mola:0,jet:0,shield:0,inv:0})}
 
 function startLevel(i){
- lvl=i;levelGen++;M=build(LV[i]);M.hintT=LV[i].hint&&CFG.hints?7:0;if(NET.role!=='guest')try{localStorage.setItem('tutui-save',JSON.stringify({lvl:i,score,lives}))}catch(e){}hideMenu();time=0;cp=null;coinsGot=0;parts.length=0;floats.length=0;shake=0;
+ lvl=i;levelGen++;M=build(LV[i]);M.hintT=LV[i].hint&&CFG.hints?7:0;if(NET.role!=='guest')try{localStorage.setItem('tutui-save',JSON.stringify({lvl:i,score,lives,conts}))}catch(e){}hideMenu();time=0;cp=null;coinsGot=0;parts.length=0;floats.length=0;shake=0;
  place(2*T+4,(LV[lvl].sy||13)*T-P.h);camX=0;camY=Math.min(H*T-(VH-PB),Math.max(0,H*T-(VH-PB)));if(VH-PB>=H*T)camY=H*T-(VH-PB);state='play';hideOv();if(window.__pickHide)__pickHide();
  if(NET.role==='host'&&HL)tpHelper(1);
 }
@@ -696,7 +697,7 @@ function stepPlayer(dt){
     P.mount=m.k;M.mounts.splice(i,1);sfx('mount');burst(pcx,pcy,'#ffcf3f',12,140);
     if(m.k==='tuc'){P.fly=TUC_TIME;P.vy=-200;say('Voa, tucano!',pcx,P.y-16)}else{P.vy=-250;say('Cavalinho!',pcx,P.y-16)}
     break}}}
-  if(!cp&&P.x>M.mid*T){cp={x:M.mid*T+4,y:13*T-P.h};sfx('cp');burst(M.mid*T+12,12*T,'#ffcf3f',10,120)}
+  for(const c of M.cps)if(!c.on&&P.x>c.x*T){c.on=1;cp={x:c.x*T+4,y:13*T-PT.h};sfx('cp');burst(c.x*T+12,12*T,'#ffcf3f',10,120);say('Bandeira! Se cair, volta daqui',c.x*T+12,12*T-30)}
   if(!M.arena&&M.boss.hp>0&&P.x>(M.A+2)*T){M.arena=true;cp={x:(M.A+1)*T,y:13*T-P.h};sfx('boss');shake=.5;say(BN[M.boss.k]+'!',P.x+8,P.y-20)}
   if(M.flagOn&&M.flagH>=1&&P.x+P.w>M.flag+8){levelClear();return true}
  }
@@ -786,11 +787,16 @@ function saveBest(){try{saveShop()}catch(e){}if(score>best){best=score;try{local
 function levelClear(){
  const bonus=Math.max(0,Math.round((300-time)*10));score+=bonus;sfx('win');saveBest();
  const s=Math.floor(time);
- if(lvl<LV.length-1){if(NET.role!=='guest')try{localStorage.setItem('tutui-save',JSON.stringify({lvl:lvl+1,score,lives}))}catch(e){}state='clear';showOv('Fase concluída!',`${LV[lvl].boss?'Você venceu '+BN[[].concat(LV[lvl].boss).slice(-1)[0]]+'!':'Você atravessou a '+LV[lvl].name+'!'} Falta${LV.length-1-lvl>1?'m':''} ${LV.length-1-lvl} fase${LV.length-1-lvl>1?'s':''} até o colégio. ${coinsGot} moedas · ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} · bônus +${bonus}. Pontuação: ${score}.`,'Próxima fase',()=>startLevel(lvl+1),'Lojinha',()=>menuShop(()=>startLevel(lvl+1)))}
+ if(lvl<LV.length-1){if(NET.role!=='guest')try{localStorage.setItem('tutui-save',JSON.stringify({lvl:lvl+1,score,lives,conts}))}catch(e){}state='clear';showOv('Fase concluída!',`${LV[lvl].boss?'Você venceu '+BN[[].concat(LV[lvl].boss).slice(-1)[0]]+'!':'Você atravessou a '+LV[lvl].name+'!'} Falta${LV.length-1-lvl>1?'m':''} ${LV.length-1-lvl} fase${LV.length-1-lvl>1?'s':''} até o colégio. ${coinsGot} moedas · ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} · bônus +${bonus}. Pontuação: ${score}.`,'Próxima fase',()=>startLevel(lvl+1),'Lojinha',()=>menuShop(()=>startLevel(lvl+1)))}
  else{state='win';showOv('Chegou ao colégio!',`Tutui passou pelos cipós e pela savana, venceu a Formiga Rainha, o Polvo Gigante, o T-Rex, a Nave-mãe e a Sucuri Gigante e chegou bem na hora do sinal. O papai e a mamãe estavam na porta esperando por ele. Pontuação final: ${score}. Recorde: ${best}.`,'Jogar de novo',newGame);ovM.hidden=false}
 }
-function gameOver(){state='over';saveBest();showOv('Fim de jogo',`Você chegou à fase ${lvl+1} (${LV[lvl].name}) com ${score} pontos. Recorde: ${best}.`,'Tentar de novo',newGame);ovM.hidden=false}
-function newGame(){score=0;lives=Math.min(5,3+(UPG.vida||0));bud.on=true;startLevel(0)}
+function gameOver(){state='over';saveBest();const full=Math.min(5,3+(UPG.vida||0));
+ if(conts>0){try{localStorage.setItem('tutui-save',JSON.stringify({lvl,score,lives:full,conts:conts-1}))}catch(e){}
+  showOv('Acabaram as vidas!',`Vocês chegaram à fase ${lvl+1} (${LV[lvl].name}). ${conts>1?'Ainda restam '+conts+' continuações':'Resta a última continuação'}: dá para tentar de novo nesta mesma fase.`,`Continuar na fase ${lvl+1}`,()=>{conts--;lives=full;bud.on=true;startLevel(lvl)},'Começar do início',newGame)}
+ else{try{localStorage.removeItem('tutui-save')}catch(e){}
+  showOv('Fim de jogo',`Acabaram as vidas e as continuações. Vocês chegaram à fase ${lvl+1} com ${score} pontos. Recorde: ${best}. As moedas e as melhorias da lojinha continuam guardadas.`,'Começar do início',newGame)}
+ ovM.hidden=false}
+function newGame(){conts=3;score=0;lives=Math.min(5,3+(UPG.vida||0));bud.on=true;startLevel(0)}
 
 const ov=$('ov'),ovB=$('ovB'),ovA=$('ovA'),ovM=$('ovM');
 ovM.addEventListener('click',()=>{audio();if(NET.role==='guest')leaveOnline();else{hideOv();menuMain()}});let ovAct=null,altAct=null;
@@ -999,8 +1005,8 @@ function decor(th,now){
 function shadow(x,w,yb){let ty=Math.floor((yb+1)/T);const tx=Math.floor(x/T);while(ty<H&&!stand(tx,ty))ty++;if(ty>=H)return;const gy=ty*T,d=gy-yb;if(d>150||d<-2)return;const k=1-d/150;cx.fillStyle=`rgba(0,0,0,${.3*k})`;cx.beginPath();cx.ellipse(x,gy,w*.5*(.6+.4*k),2.6*k+.6,0,0,7);cx.fill()}
 
 function drawFlags(now){
- const mx=M.mid*T+10;ol(.7);cx.fillStyle='#e6ecf3';rr(mx,13*T-46,3,46,1,1);
- cx.fillStyle=cp?'#ffcf3f':'#8a97a8';cx.beginPath();cx.moveTo(mx+3,13*T-46);cx.lineTo(mx+20,13*T-39);cx.lineTo(mx+3,13*T-32);cx.closePath();fs();
+ for(const c of M.cps||[]){const mx=c.x*T+10;if(mx<camX-40||mx>camX+VW+40)continue;ol(.7);cx.fillStyle='#e6ecf3';rr(mx,13*T-46,3,46,1,1);
+  cx.fillStyle=c.on?'#ffcf3f':'#8a97a8';cx.beginPath();cx.moveTo(mx+3,13*T-46);cx.lineTo(mx+20,13*T-39+(c.on?Math.sin(now*6)*1.5:0));cx.lineTo(mx+3,13*T-32);cx.closePath();fs()}
  if(M.arena&&M.boss.hp>0){const X=M.A*T-8;for(let y=0;y<13;y++){cx.strokeStyle='#2f8a3c';cx.lineWidth=2;cx.beginPath();cx.moveTo(X+4,y*T);cx.quadraticCurveTo(X+8+Math.sin(now*3+y)*2,y*T+12,X+4,y*T+T);cx.stroke();el(X+7,y*T+8,3,2,'#4cbf35')}}
  if(lvl===LV.length-1){drawSchool(now);return}
  drawSign();
@@ -1704,8 +1710,8 @@ function menuMain(){if(window.__swPending&&!NET.peer){location.reload();return}s
  ${NET.role==='host'&&NET.peer?`<button class="alt" data-a="online">Sala ${esc(NET.code)} aberta · ver</button>`:''}
  <button class="alt" data-a="cfg">Configurações</button>
  <button class="alt" data-a="criar">Modo criativo · em breve</button></div>
- <p class="mut" id="mmsg"></p><p class="mut" style="font-size:13px">versão 1.2</p>`,
- {cont:()=>{score=sv.score|0;lives=sv.lives|0||3;bud.on=true;if(COARSE)goFull();startLevel(Math.min(sv.lvl|0,LV.length-1))},
+ <p class="mut" id="mmsg"></p><p class="mut" style="font-size:13px">versão 1.3</p>`,
+ {cont:()=>{score=sv.score|0;lives=sv.lives|0||3;conts=sv.conts!=null?sv.conts|0:3;bud.on=true;if(COARSE)goFull();startLevel(Math.min(sv.lvl|0,LV.length-1))},
   solo:()=>{if(COARSE)goFull();newGame()},online:menuOnline,cfg:menuCfg,shop:()=>menuShop(),
   criar:()=>{$('mmsg').textContent='O modo criativo vem na próxima versão: você vai montar suas próprias fases com blocos, moedas e bichos.'}})}
 function menuCfg(){const row=(a,l,on)=>`<button class="tog ${on?'on':''}" data-a="${a}"><span>${l}</span><b>${on?'Ligado':'Desligado'}</b></button>`;
@@ -1788,7 +1794,7 @@ const pst=o=>{const r={};for(const k of PF)r[k]=o[k];return r};
 function snapOf(){const ax=HL?HL.x:PT.x,lo=Math.min(PT.x,ax)-560,hi=Math.max(PT.x,ax)+560,sq=NET.sq;NET.sq=[];
  return{t:'s',st:state,lvl,gen:levelGen,score,lives,coinsGot,time,P:pst(PT),H:HL?pst(HL):null,sq,
   bud:bud.on?[bud.x,bud.y]:null,en:M.en.filter(e=>!(e.dead<0)&&e.x>lo&&e.x<hi),boss:M.boss,cg:M.coins.map(c=>c.got?1:0).join(''),
-  items:M.items,mounts:M.mounts,shots:M.shots,bub:M.bub,fea:M.fea,ban:M.ban,roar:M.roar,dad:M.dad,mom:M.mom,team:M.team,
+  cps:M.cps,items:M.items,mounts:M.mounts,shots:M.shots,bub:M.bub,fea:M.fea,ban:M.ban,roar:M.roar,dad:M.dad,mom:M.mom,team:M.team,
   flagOn:M.flagOn,flagH:M.flagH,arena:M.arena,hintT:M.hintT,br:M.broken||[],fl:floats.slice(-8),shake,
   ov:state!=='play'?[$('ovT').textContent,$('ovP').textContent]:null}}
 async function joinRoom(code,ch){showMenu('<h2>Entrando na sala…</h2><p class="mut">Conectando com o Tutui.</p><button class="alt" data-a="back">Cancelar</button>',{back:()=>{leaveOnline(true);menuJoin(code)}});
@@ -1810,7 +1816,7 @@ function applySnap(sn){
  if(sn.H){if(!HL)HL=JSON.parse(PDEF);setPl(HL,sn.H)}
  bud.on=!!sn.bud;if(sn.bud){bud.x=sn.bud[0];bud.y=sn.bud[1]}
  M.en=sn.en||[];M.boss=sn.boss;for(let i=0;i<M.coins.length;i++)M.coins[i].got=sn.cg[i]==='1';
- M.items=sn.items||[];M.mounts=sn.mounts||[];M.shots=sn.shots||[];M.bub=sn.bub||[];M.fea=sn.fea||[];M.ban=sn.ban||[];M.roar=sn.roar||[];
+ if(sn.cps)M.cps=sn.cps;M.items=sn.items||[];M.mounts=sn.mounts||[];M.shots=sn.shots||[];M.bub=sn.bub||[];M.fea=sn.fea||[];M.ban=sn.ban||[];M.roar=sn.roar||[];
  M.dad=sn.dad;M.mom=sn.mom;M.team=sn.team||[];M.flagOn=sn.flagOn;M.flagH=sn.flagH;M.arena=sn.arena;M.hintT=sn.hintT;
  for(const[x,y]of sn.br||[])if(M.g[y]&&M.g[y][x]!=='.')M.g[y][x]='.';
  floats.length=0;for(const f of sn.fl||[])floats.push(f);if(sn.shake>shake)shake=sn.shake;
