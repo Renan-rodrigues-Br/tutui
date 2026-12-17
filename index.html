@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tutui">
 <title>Tutui: rumo ao colégio</title>
-<meta name="claude:search" content="Jogo de plataforma 2D no navegador: Tutui, um menino de boné verde, ajudado pelo pai super-herói e pela mãe, está atrasado e precisa chegar ao colégio atravessando a selva, um rio onde nada debaixo d'água, o cânion e a noite. No rio há caranguejos, águas-vivas, polvos e peixes-espada, que viram espada para o Tutui. Um amuleto mágico de sapinho o transforma em onça, arara, tatu, macaco ou leão. Chefões com barra de vida que ficam tontos: Formiga Rainha, Polvo Gigante, T-Rex, Nave-mãe e a Sucuri Gigante final. Teclado no PC e botões no celular.">
+<meta name="claude:search" content="Jogo de plataforma 2D no navegador: Tutui, um menino de boné verde, ajudado pelo pai super-herói e pela mãe, está atrasado e precisa chegar ao colégio atravessando a selva, um rio onde nada debaixo d'água, o cânion e a noite. No rio há caranguejos, águas-vivas, polvos e peixes-espada, que viram espada para o Tutui. O boné mágico dele o transforma em onça, arara, tatu, macaco ou leão. Chefões com barra de vida que ficam tontos: Formiga Rainha, Polvo Gigante, T-Rex, Nave-mãe e a Sucuri Gigante final. Teclado no PC e botões no celular.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -49,7 +49,8 @@ canvas{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:
 .big:active{transform:translateY(3px);box-shadow:0 1px 0 #b88a00}
 .alt{background:transparent;color:var(--ink);border:2px solid var(--mut);border-radius:999px;padding:10px 24px;min-height:48px}
 .top{position:absolute;top:18px;right:18px;display:flex;gap:8px;z-index:2}
-.ic{width:44px;height:44px;border-radius:12px;border:0;background:rgba(4,25,15,.55);color:#fff;font-size:18px;line-height:1}
+.ic{width:44px;height:44px;border-radius:12px;border:0;background:rgba(4,25,15,.55);color:#fff;font-size:18px;line-height:1;position:relative;display:grid;place-items:center;padding:0}
+.ic.off{opacity:.55}.ic.off::after{content:'';position:absolute;left:9px;right:9px;top:50%;height:3px;margin-top:-1.5px;background:#ff6f59;transform:rotate(-40deg);border-radius:2px}
 .pad{display:none;position:absolute;left:14px;right:14px;bottom:12px;justify-content:space-between;align-items:flex-end;pointer-events:none;z-index:2}
 @media (pointer:coarse){.pad{display:flex}}
 .pad .grp{display:flex;gap:12px;align-items:center;position:relative}
@@ -89,7 +90,8 @@ body.play .top{top:10px;right:10px}
     <div class="screen" id="screen">
     <canvas id="cv" width="1280" height="720" aria-label="Tela do jogo"></canvas>
     <div class="top">
-      <button class="ic" id="bMute" aria-label="Som ligado" title="Som">♪</button>
+      <button class="ic" id="bMus" aria-label="Música ligada" title="Música"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 17V5l11-2v12" stroke="#fff" stroke-width="2.2" fill="none" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="3" fill="#fff"/><circle cx="17.5" cy="15" r="3" fill="#fff"/></svg></button>
+      <button class="ic" id="bMute" aria-label="Efeitos de som ligados" title="Efeitos de som"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 9h4l5-4v14l-5-4H3z" fill="#fff"/><path d="M15.5 8.5q3 3.5 0 7M18 6q5 6 0 12" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
       <button class="ic" id="bPause" aria-label="Pausar" title="Pausar (P)">❚❚</button>
       <button class="ic" id="bFull" aria-label="Tela cheia" title="Tela cheia">⤢</button>
     </div>
@@ -101,7 +103,7 @@ body.play .top{top:10px;right:10px}
     </div>
     <div class="pad" aria-hidden="true">
       <div class="grp"><button class="pb mv" data-k="l" aria-label="Esquerda"><svg viewBox="0 0 40 40"><path d="M27 6 L9 20 L27 34 Z" fill="#fff" stroke="#1c100a" stroke-width="3.5" stroke-linejoin="round"/></svg></button><button class="pb mv" data-k="r" aria-label="Direita"><svg viewBox="0 0 40 40"><path d="M13 6 L31 20 L13 34 Z" fill="#fff" stroke="#1c100a" stroke-width="3.5" stroke-linejoin="round"/></svg></button></div>
-      <div class="grp"><div class="pick" id="pick" hidden></div><button class="pb am" data-k="q" aria-label="Amuleto: virar bicho"><svg viewBox="0 0 40 40"><path d="M8 3 Q20 15 32 3" fill="none" stroke="#c98a4a" stroke-width="3"/><ellipse cx="9" cy="31" rx="5" ry="3.4" fill="#2aa85e" stroke="#1c100a" stroke-width="2.5"/><ellipse cx="31" cy="31" rx="5" ry="3.4" fill="#2aa85e" stroke="#1c100a" stroke-width="2.5"/><ellipse cx="20" cy="24" rx="12" ry="10.5" fill="#4fe08a" stroke="#1c100a" stroke-width="2.8"/><circle cx="13.5" cy="14.5" r="4.6" fill="#4fe08a" stroke="#1c100a" stroke-width="2.5"/><circle cx="26.5" cy="14.5" r="4.6" fill="#4fe08a" stroke="#1c100a" stroke-width="2.5"/><circle cx="13.8" cy="14.8" r="2" fill="#1c100a"/><circle cx="26.8" cy="14.8" r="2" fill="#1c100a"/><path d="M14 24 Q20 29 26 24" fill="none" stroke="#1c100a" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="14" cy="21" rx="3" ry="1.6" fill="#fff" opacity=".7"/><path d="M33 9 l1.5 3 3 1.5 -3 1.5 -1.5 3 -1.5 -3 -3 -1.5 3 -1.5z" fill="#fff6a0" stroke="#1c100a" stroke-width="1.2"/></svg></button><button class="pb at" data-k="f" id="bAtk" aria-label="Atacar"></button><button class="pb jp" data-k="j" aria-label="Pular"><svg viewBox="0 0 40 40"><path d="M20 4 L36 22 H26.5 V36 H13.5 V22 H4 Z" fill="#fff" stroke="#1c100a" stroke-width="3.5" stroke-linejoin="round"/></svg></button></div>
+      <div class="grp"><div class="pick" id="pick" hidden></div><button class="pb am" data-k="q" aria-label="Boné mágico: virar bicho"><svg viewBox="0 0 40 40"><path d="M5 27 A14 14 0 0 1 33 27 Z" fill="#4fd16a" stroke="#1c100a" stroke-width="2.8" stroke-linejoin="round"/><path d="M28 24 H38 Q39.5 28 35 29 H28 Z" fill="#2fa84f" stroke="#1c100a" stroke-width="2.6" stroke-linejoin="round"/><circle cx="19" cy="12.5" r="2.2" fill="#2fa84f" stroke="#1c100a" stroke-width="2"/><path d="M19 16 l1.8 3.6 4 .6 -2.9 2.8 .7 4 -3.6-1.9 -3.6 1.9 .7-4 -2.9-2.8 4-.6z" fill="#ffd23f" stroke="#1c100a" stroke-width="1.4" stroke-linejoin="round"/><ellipse cx="12" cy="20" rx="3.4" ry="1.7" fill="#fff" opacity=".55"/><path d="M33 5 l1.2 2.6 2.6 1.2 -2.6 1.2 -1.2 2.6 -1.2-2.6 -2.6-1.2 2.6-1.2z" fill="#fff6a0" stroke="#1c100a" stroke-width="1.1"/><path d="M6 7 l.9 2 2 .9 -2 .9 -.9 2 -.9-2 -2-.9 2-.9z" fill="#fff6a0" stroke="#1c100a" stroke-width="1"/></svg></button><button class="pb at" data-k="f" id="bAtk" aria-label="Atacar"></button><button class="pb jp" data-k="j" aria-label="Pular"><svg viewBox="0 0 40 40"><path d="M20 4 L36 22 H26.5 V36 H13.5 V22 H4 Z" fill="#fff" stroke="#1c100a" stroke-width="3.5" stroke-linejoin="round"/></svg></button></div>
     </div>
   </div>
 </main>
@@ -138,7 +140,7 @@ kbd{font:700 14px Nunito,sans-serif;background:#f3fbe9;color:#0e3b2c;border-radi
     <div><h3>Pular e voar</h3><p><kbd>Espaço</kbd>, <kbd>↑</kbd> ou <kbd>W</kbd>. No tucano ou no jetpack, segure para subir.</p></div>
     <div><h3>Pausar</h3><p><kbd>P</kbd> ou <kbd>Esc</kbd>. No celular, use os botões na tela.</p></div>
     <div><h3>Atacar</h3><p><kbd>X</kbd>, <kbd>J</kbd> ou <kbd>K</kbd>: bolhas, garras, penas, rolar, banana ou rugido, conforme o bicho. No celular, o botão vermelho.</p></div>
-    <div><h3>Transformar</h3><p><kbd>Q</kbd>, <kbd>E</kbd> ou <kbd>C</kbd> troca de bicho; <kbd>1</kbd> a <kbd>6</kbd> escolhe direto. No celular, toque no sapinho roxo e escolha o bicho.</p></div>
+    <div><h3>Transformar</h3><p><kbd>Q</kbd>, <kbd>E</kbd> ou <kbd>C</kbd> troca de bicho; <kbd>1</kbd> a <kbd>6</kbd> escolhe direto. No celular, toque no botão roxo do boné e escolha o bicho.</p></div>
     <div><h3>Recorde</h3><p>Melhor pontuação: <span class="rec" id="best">0</span></p></div>
   </div>
 </section>
@@ -240,14 +242,14 @@ function skyLevel(){
 LV.splice(1,0,forestLevel());LV.splice(3,0,caveLevel());LV.splice(5,0,skyLevel());
 TH.mata=Object.assign({},TH.floresta,{s1:'#3f9ad8',s2:'#c8f0c0',h1:'#4a9a52',tr:'#2a6f34'});
 function monkeyLevel(){
- const W=180,E={name:'Cipós do Macaco',th:'mata',W,boss:null,noExt:1,need:'macaco',banana:1,hint:'Esta fase pede o MACACO! Toque no sapinho e escolha o macaco. Pule no cipó para se pendurar e pule de novo para ir ao próximo. Com X ele joga banana.',
+ const W=180,E={name:'Cipós do Macaco',th:'mata',W,boss:null,noExt:1,need:'macaco',banana:1,hint:'Esta fase pede o MACACO! Toque no boné mágico e escolha o macaco. Pule no cipó para se pendurar e pule de novo para ir ao próximo. Com X ele joga banana.',
   gaps:[],plats:[],blocks:[],spikes:[],enemies:[],coins:[[4,11,4]],mounts:[],items:[['lumi',92,9],['esc',48,9]],vines:[],cracks:[],lianas:[]};
  for(let x=14,k=0;x<W-18;x+=17,k++){const t=k%3;
   if(t<2){const c=x+3,n=t===0?11:14;E.gaps.push([c,n]);for(let v=c+2;v<c+n-1;v+=3)E.lianas.push([v,0,11]);E.coins.push([c+1,6,n-2]);E.enemies.push([x+1,12,'ant'])}
   else{E.plats.push([x+3,9,4],[x+9,7,4]);E.enemies.push([x+6,12,'dino'],[x+13,12,'ant']);E.coins.push([x+9,6,4])}}
  return E}
 function lionLevel(){
- const W=186,E={name:'Savana do Leão',th:'savana',W,boss:null,noExt:1,need:'leao',hint:'Esta fase pede o LEÃO! Toque no sapinho e escolha o leão. Segure o pulo para subir nos paredões altos. O rugido (X) derruba os bichos em volta.',
+ const W=186,E={name:'Savana do Leão',th:'savana',W,boss:null,noExt:1,need:'leao',hint:'Esta fase pede o LEÃO! Toque no boné mágico e escolha o leão. Segure o pulo para subir nos paredões altos. O rugido (X) derruba os bichos em volta.',
   gaps:[],plats:[],blocks:[],spikes:[],enemies:[],coins:[[4,11,4]],mounts:[],items:[['lumi',98,10],['esc',52,10]],vines:[],cracks:[]};
  for(let x=14,k=0;x<W-18;x+=17,k++){const t=k%3;
   if(t===0){E.blocks.push([x+7,7,3,6]);E.coins.push([x+7,6,3]);E.enemies.push([x+2,12,'ant'],[x+12,12,'dino'])}
@@ -260,7 +262,7 @@ const TUC_TIME=8;
 const FORM={tito:{n:'Tutui',sp:210,jp:640},onca:{n:'Onça',sp:290,jp:700},arara:{n:'Arara',sp:200,jp:600},tatu:{n:'Tatu',sp:230,jp:600},macaco:{n:'Macaco',sp:230,jp:680},leao:{n:'Leão',sp:260,jp:780}};
 const ORDER=['tito','onca','arara','tatu','macaco','leao'];
 
-let M,lvl=0,score=0,lives=3,coinsGot=0,time=0,state='title',camX=0,camY=90,muted=false,best=0,cp=null,shake=0;
+let M,lvl=0,score=0,lives=3,coinsGot=0,time=0,state='title',camX=0,camY=90,muted=false,musicOff=false,best=0,cp=null,shake=0;
 const P={form:'tito',fcd:0,wcd:0,dash:0,roll:0,rang:0,cool:0,shotT:0,x:0,y:0,w:16,h:26,vx:0,vy:0,on:false,face:1,coy:0,buf:0,anim:0,dead:0,air:0,mount:null,fly:0,mag:0,mola:0,jet:0,shield:0,inv:0};
 const parts=[],floats=[];
 try{best=+localStorage.getItem('tito-best')||0}catch(e){}
@@ -349,18 +351,34 @@ function audio(){try{
 }catch(e){}}
 for(const ev of['pointerup','touchend','click','keydown'])addEventListener(ev,audio,{capture:true,passive:true});
 document.addEventListener('visibilitychange',()=>{try{if(AC){if(document.hidden)AC.suspend();else AC.resume().catch(()=>{})}}catch(e){}});
-// música de fundo (melodia original, em loop)
-const MEL=[3,null,7,10,12,10,7,null,8,null,7,5,3,null,5,null,3,null,7,10,15,12,10,null,8,7,5,7,3,null,null,null,
- 5,null,8,12,10,null,8,7,5,null,3,5,7,null,null,null,3,null,7,10,12,15,12,10,8,10,7,5,3,null,null,null];
-const BASS=[-21,-14,-21,-14,-16,-9,-16,-9,-21,-14,-21,-14,-16,-14,-21,-21,-16,-9,-16,-9,-21,-14,-21,-14,-21,-14,-16,-9,-14,-14,-21,-21];
+// música de fundo: melodia original, calma e alegre (desliga no botão de nota)
+const LEAD=[5,null,2,null,-2,0,2,null,3,null,2,0,2,null,null,null,5,null,7,5,3,2,0,null,2,null,null,null,null,null,null,null,
+ 7,null,5,null,3,5,7,null,10,null,9,7,5,null,null,null,3,null,5,3,2,0,-2,null,-2,null,null,null,null,null,null,null];
+const BARS=['G','C','D','G','C','G','D','G'],CHD={G:[-14,-10,-7],C:[-9,-5,-2],D:[-7,-3,0]},ARP=[0,1,2,1,0,1,2,1];
 let musT=0,musI=0;
-function note(n,t,d,type,v){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=440*Math.pow(2,n/12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g);g.connect(MG);o.start(t);o.stop(t+d+.03)}
-setInterval(()=>{try{if(!AC||AC.state!=='running'||muted||state!=='play')return;const sp=60/138/2;
+function note(n,t,d,type,v){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=440*Math.pow(2,n/12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g);g.connect(MG);o.start(t);o.stop(t+d+.03)}
+setInterval(()=>{try{if(!AC||AC.state!=='running'||musicOff||state!=='play')return;const sp=60/104/2;
  if(musT<AC.currentTime)musT=AC.currentTime+.06;
- while(musT<AC.currentTime+.3){const m=MEL[musI%MEL.length];if(m!=null)note(m,musT,sp*1.6,'square',.035);if(musI%2===0)note(BASS[(musI>>1)%BASS.length],musT,sp*1.9,'triangle',.09);musT+=sp;musI++}
+ while(musT<AC.currentTime+.3){const pos=musI%8,ch=CHD[BARS[(musI>>3)%8]],m=LEAD[musI%LEAD.length];
+  if(m!=null)note(m,musT,sp*1.8,'triangle',.07);
+  note(ch[ARP[pos]],musT,sp*.95,'sine',.035);
+  if(pos===0||pos===4)note(ch[0]-12,musT,sp*3.6,'sine',.13);
+  musT+=sp;musI++}
 }catch(e){}},70);
 const SF={swim:[300,520,.09,'sine'],slash:[900,260,.13,'sawtooth'],hiss:[2600,1400,.4,'sawtooth'],dizzy:[900,300,.5,'triangle'],morph:[300,1300,.35,'square'],dash:[180,760,.2,'sawtooth'],feather:[1300,900,.07,'triangle'],roll:[160,440,.32,'square'],shoot:[620,1150,.09,'sine'],pop:[1400,260,.12,'triangle'],trap:[380,950,.22,'sine'],save:[520,1560,.5,'triangle'],life:[660,1320,.35,'square'],jump:[420,760,.12,'square'],coin:[900,1500,.09,'triangle'],stomp:[260,80,.14,'square'],die:[480,70,.55,'sawtooth'],win:[520,1200,.45,'triangle'],cp:[600,900,.2,'triangle'],item:[500,1400,.25,'square'],mount:[300,900,.22,'triangle'],hurt:[300,120,.25,'sawtooth'],flap:[200,320,.06,'triangle'],boss:[160,60,.5,'sawtooth'],roar:[140,50,.8,'sawtooth'],zap:[900,200,.22,'square'],boom:[220,40,.4,'sawtooth']};
-function sfx(k){if(muted||!AC)return;try{const s=SF[k],o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=s[3];o.frequency.setValueAtTime(s[0],t);o.frequency.exponentialRampToValueAtTime(s[1],t+s[2]);g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+s[2]);o.connect(g);g.connect(MG);o.start(t);o.stop(t+s[2]+.03)}catch(e){}}
+function lionRoar(){try{const t=AC.currentTime,d=1.5,sr=AC.sampleRate;
+ const ws=AC.createWaveShaper(),cv=new Float32Array(512);for(let i=0;i<512;i++){const x=i/256-1;cv[i]=Math.tanh(x*5)}ws.curve=cv;
+ const lp=AC.createBiquadFilter();lp.type='lowpass';lp.Q.value=5;lp.frequency.setValueAtTime(500,t);lp.frequency.linearRampToValueAtTime(1500,t+.28);lp.frequency.exponentialRampToValueAtTime(260,t+d);
+ const trem=AC.createGain();trem.gain.value=.65;const lfo=AC.createOscillator(),lfg=AC.createGain();lfo.frequency.setValueAtTime(34,t);lfo.frequency.linearRampToValueAtTime(18,t+d);lfg.gain.value=.35;lfo.connect(lfg);lfg.connect(trem.gain);
+ const env=AC.createGain();env.gain.setValueAtTime(.0001,t);env.gain.exponentialRampToValueAtTime(.9,t+.14);env.gain.setValueAtTime(.9,t+.5);env.gain.exponentialRampToValueAtTime(.0001,t+d);
+ const os=[];for(const[f0,f1,ty]of[[118,62,'sawtooth'],[121,60,'sawtooth'],[59,31,'square']]){const o=AC.createOscillator();o.type=ty;o.frequency.setValueAtTime(f0*.85,t);o.frequency.linearRampToValueAtTime(f0*1.18,t+.3);o.frequency.exponentialRampToValueAtTime(f1,t+d);o.connect(ws);os.push(o)}
+ ws.connect(lp);lp.connect(trem);trem.connect(env);env.connect(MG);
+ const nb=AC.createBuffer(1,Math.floor(sr*d),sr),dd=nb.getChannelData(0);for(let i=0;i<dd.length;i++)dd[i]=Math.random()*2-1;
+ const ns=AC.createBufferSource();ns.buffer=nb;const bp=AC.createBiquadFilter();bp.type='bandpass';bp.Q.value=1.4;bp.frequency.setValueAtTime(420,t);bp.frequency.linearRampToValueAtTime(700,t+.3);bp.frequency.exponentialRampToValueAtTime(220,t+d);
+ const ne=AC.createGain();ne.gain.setValueAtTime(.0001,t);ne.gain.exponentialRampToValueAtTime(.7,t+.12);ne.gain.exponentialRampToValueAtTime(.0001,t+d);ns.connect(bp);bp.connect(ne);ne.connect(trem);
+ for(const o of os){o.start(t);o.stop(t+d+.05)}lfo.start(t);lfo.stop(t+d+.05);ns.start(t);ns.stop(t+d+.05)}catch(e){}}
+function boing(){try{const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain(),v=AC.createOscillator(),vg=AC.createGain();o.type='sine';o.frequency.setValueAtTime(160,t);o.frequency.exponentialRampToValueAtTime(620,t+.18);o.frequency.exponentialRampToValueAtTime(380,t+.45);v.frequency.value=22;vg.gain.value=35;v.connect(vg);vg.connect(o.frequency);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0005,t+.5);o.connect(g);g.connect(MG);o.start(t);v.start(t);o.stop(t+.55);v.stop(t+.55)}catch(e){}}
+function sfx(k){if(muted||!AC)return;if(k==='roar'){lionRoar();return}if(k==='boing'){boing();return}try{const s=SF[k],o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=s[3];o.frequency.setValueAtTime(s[0],t);o.frequency.exponentialRampToValueAtTime(s[1],t+s[2]);g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+s[2]);o.connect(g);g.connect(MG);o.start(t);o.stop(t+s[2]+.03)}catch(e){}}
 
 function burst(x,y,c,n,sp){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=sp*(.4+Math.random()*.6);parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-sp*.3,life:.5+Math.random()*.4,c})}}
 function say(s,x,y){floats.push({s,x,y,life:1.2})}
@@ -404,7 +422,7 @@ function breakWall(fx,dir,c){
  for(const x of[fx,fx+dir])for(let y=0;y<H;y++)if(tile(x,y)===c){M.g[y][x]='.';burst(x*T+12,y*T+12,c==='R'?'#9a9590':'#2f7d3a',4,150);if(c==='V'&&Math.random()<.5)burst(x*T+12,y*T+12,'#e8e0c0',2,120)}
  score+=50;shake=.35;sfx('boom');say(c==='R'?'Crash!':'Corta!',fx*T+12,P.y-10);
 }
-function morph(to){if(P.dead)return;if(P.wcd>0){say('Amuleto carregando...',P.x+8,P.y-16);return}if(P.fcd>0)return;
+function morph(to){if(P.dead)return;if(P.wcd>0){say('Boné recarregando...',P.x+8,P.y-16);return}if(P.fcd>0)return;
  const nx=to||ORDER[(ORDER.indexOf(P.form)+1)%ORDER.length];if(nx===P.form)return;
  if(nx!=='tito'&&P.mount)dropMount();
  P.form=nx;P.fcd=.45;P.dash=0;P.roll=0;P.cool=0;P.hang=0;sfx('morph');shake=.15;
@@ -581,7 +599,7 @@ function step(dt){
    if(J&&P.jet>0&&Math.random()<.6)parts.push({x:P.x+(P.face>0?0:16),y:P.y+18,vx:(Math.random()-.5)*40,vy:160,life:.25,c:Math.random()<.5?'#ffcf3f':'#ff6f59'});
    if(P.mount==='tuc'){P.fly-=dt;if(P.fly<=0){dropMount();say('Tchau, tucano!',P.x+8,P.y-14)}}
   }else{
-   if(P.buf>0&&P.coy>0){P.vy=-(P.mola>0?820:FORM[P.form].jp);P.buf=0;P.coy=0;sfx('jump');burst(P.x+8,P.y+P.h,P.mola>0?'#8ee35f':'rgba(255,255,255,.8)',6,70)}
+   if(P.buf>0&&P.coy>0){P.vy=-(P.mola>0?820:FORM[P.form].jp);P.buf=0;P.coy=0;sfx(P.mola>0?'boing':'jump');if(P.mola>0)for(let i=0;i<5;i++)parts.push({x:P.x+8+(Math.random()-.5)*14,y:P.y+P.h,vx:(Math.random()-.5)*120,vy:-40-Math.random()*60,life:.5,c:i%2?'#ffd23f':'#fff'});burst(P.x+8,P.y+P.h,P.mola>0?'#8ee35f':'rgba(255,255,255,.8)',6,70)}
    else if(P.buf>0&&P.mount==='cap'&&P.air<1){P.air++;P.vy=-(P.mola>0?720:600);P.buf=0;sfx('jump');burst(P.x+8,P.y+P.h,'#c08a55',8,90)}
    let g=1900;if(P.vy<0&&!J&&!(P.swing>0)&&P.form!=='leao')g*=2.4;
    P.vy=Math.min(P.vy+g*dt,950);
@@ -589,9 +607,9 @@ function step(dt){
   const was=P.on;move(P,dt);
   if(P.hx){const fx=P.hx>0?Math.floor((P.x+P.w+1)/T):Math.floor((P.x-1)/T),y0=Math.floor(P.y/T),y1=Math.floor((P.y+P.h-1)/T);let wc=null;
    for(let ty=y0;ty<=y1;ty++){const k=tile(fx,ty);if(k==='R'||k==='V'){wc=k;break}}
-   if(!wc&&LV[lvl].need==='leao'&&P.form!=='leao'&&P.on&&!(P.hintT>0)){P.hintT=3;say('Paredão alto! No sapinho, vire LEÃO',P.x+8,P.y-20)}
+   if(!wc&&LV[lvl].need==='leao'&&P.form!=='leao'&&P.on&&!(P.hintT>0)){P.hintT=3;say('Paredão alto! No boné mágico, vire LEÃO',P.x+8,P.y-20)}
    if(wc){if((wc==='R'&&P.roll>0)||(wc==='V'&&P.dash>0))breakWall(fx,P.hx,wc);
-    else if(!(P.hintT>0)){P.hintT=2.5;say(wc==='R'?'Pedra rachada! No amuleto, vire TATU e role':'Cipó de espinhos! No amuleto, vire ONÇA e ataque',P.x+8,P.y-20)}}}
+    else if(!(P.hintT>0)){P.hintT=2.5;say(wc==='R'?'Pedra rachada! No boné mágico, vire TATU e role':'Cipó de espinhos! No boné mágico, vire ONÇA e ataque',P.x+8,P.y-20)}}}
   if(P.y<0){P.y=0;if(P.vy<0)P.vy=0}
   if(M.arena&&M.boss.hp>0&&P.x<M.A*T){P.x=M.A*T;P.vx=Math.max(0,P.vx)}
   if(P.on&&!was)burst(P.x+8,P.y+P.h,'rgba(255,255,255,.6)',3,40);
@@ -720,7 +738,10 @@ function togglePause(){
  else if(state==='pause'){state='play';hideOv()}
 }
 $('bPause').addEventListener('click',togglePause);
-$('bMute').addEventListener('click',e=>{muted=!muted;e.currentTarget.style.opacity=muted?.45:1;e.currentTarget.setAttribute('aria-label',muted?'Som desligado':'Som ligado')});
+$('bMute').addEventListener('click',e=>{muted=!muted;e.currentTarget.classList.toggle('off',muted);e.currentTarget.setAttribute('aria-label',muted?'Efeitos de som desligados':'Efeitos de som ligados')});
+function setMus(off){musicOff=off;$('bMus').classList.toggle('off',off);$('bMus').setAttribute('aria-label',off?'Música desligada':'Música ligada');try{localStorage.setItem('tutui-music',off?'0':'1')}catch(e){}}
+$('bMus').addEventListener('click',()=>setMus(!musicOff));
+try{if(localStorage.getItem('tutui-music')==='0')setMus(true)}catch(e){}
 function fit(){const r=cv.getBoundingClientRect();if(!r.width||!r.height)return;const dpr=Math.min(2,window.devicePixelRatio||1);
  const portrait=document.body.classList.contains('play')&&r.height>r.width*1.05;let band=0;
  if(portrait){const pd=document.querySelector('.pad');if(pd&&getComputedStyle(pd).display!=='none')band=pd.getBoundingClientRect().height}
@@ -1008,13 +1029,13 @@ function drawMother(t,low){
  ol(.9);cx.fillStyle='#4a5260';rr(-7,10,14,5,2,1);el(0,15,5,1.6,'rgba(109,255,176,.9)');
 }
 
-function leg(hx,hy,a1,a2,c,shoe){const kx=hx+Math.sin(a1)*4.8,ky=hy+Math.cos(a1)*4.8,ax=kx+Math.sin(a2)*4.6,ay=ky+Math.cos(a2)*4.6;seg(hx,hy,kx,ky,3.4,c);seg(kx,ky,ax,ay,3,c);ol(.7);cx.fillStyle=shoe;cx.beginPath();cx.ellipse(ax+1.2,ay+.5,2.7,1.45,0,0,7);fs();if(P.mola>0){cx.strokeStyle='#dfe6ee';cx.lineWidth=1;cx.beginPath();cx.moveTo(ax-1,ay+2);cx.lineTo(ax+2,ay+2.8);cx.lineTo(ax-1,ay+3.6);cx.stroke()}}
+function leg(hx,hy,a1,a2,c,shoe){const kx=hx+Math.sin(a1)*4.8,ky=hy+Math.cos(a1)*4.8,ax=kx+Math.sin(a2)*4.6,ay=ky+Math.cos(a2)*4.6;seg(hx,hy,kx,ky,3.4,c);seg(kx,ky,ax,ay,3,c);ol(.7);cx.fillStyle=shoe;cx.beginPath();cx.ellipse(ax+1.2,ay+.5,2.7,1.45,0,0,7);fs();if(P.mola>0){cx.fillStyle='#fff';cx.fillRect(ax-1.4,ay+1.1,5.4,.8);const h=P.on?2.2:4.8;cx.lineCap='round';for(const[c,w]of[[OL,1.9],['#e6eef5',1]]){cx.strokeStyle=c;cx.lineWidth=w;cx.beginPath();cx.moveTo(ax+1.2,ay+1.8);for(let i=1;i<=4;i++)cx.lineTo(ax+1.2+(i%2?1.8:-1.8),ay+1.8+i*h/4);cx.stroke()}cx.fillStyle='#8a96a6';cx.fillRect(ax-.8,ay+1.8+h,4,.9)}}
 function arm(sx,sy,a1,a2,sleeve){const ex=sx+Math.sin(a1)*3.9,ey=sy+Math.cos(a1)*3.9,hx=ex+Math.sin(a2)*3.6,hy=ey+Math.cos(a2)*3.6;seg(sx,sy,ex,ey,2.9,'#f2c296');seg(sx,sy,sx+Math.sin(a1)*2,sy+Math.cos(a1)*2,3.3,sleeve);seg(ex,ey,hx,hy,2.5,'#f2c296');el(hx,hy,1.35,1.35,'#f2c296',1)}
 // Tutui: origem no topo-centro (altura 26), olhando para a direita
 function drawKid(now,sit){
  const run=Math.abs(P.vx)>20&&P.on&&!sit,air=!P.on&&!P.dead&&!sit,ph=P.anim;
  const sw=run?Math.sin(ph):0,bk1=run?Math.max(0,Math.cos(ph))*1.1:.08,bk2=run?Math.max(0,-Math.cos(ph))*1.1:.08;
- const shoe=P.mola>0?'#2fa84f':'#f4f4f4',shoe2=P.mola>0?'#238a3e':'#d6d6d6';
+ const shoe=P.mola>0?'#ff5a4a':'#f4f4f4',shoe2=P.mola>0?'#d63a2e':'#d6d6d6';
  ol(.8);
  if(P.jet>0){cx.fillStyle=lg(9,20,'#eef2f6','#8d98a6');rr(-8,9,3.6,10.5,1.5,1);rr(-5.4,9,3.4,10.5,1.5,1);cx.fillStyle='#ffcf3f';cx.fillRect(-8,12,6,1.3)}
  else{cx.fillStyle=lg(10,19,'#e7a04f','#9c5a1f');rr(-7.6,10,4.6,8.4,1.8,1);cx.fillStyle='rgba(0,0,0,.18)';cx.fillRect(-7,14,3.4,1)}
@@ -1023,7 +1044,6 @@ function drawKid(now,sit){
  ol(.8);cx.fillStyle=lg(9,17,'#ff6656','#c7372b');rr(-3.9,9.5,7.8,7.6,2.6,1);
  cx.fillStyle='rgba(255,255,255,.28)';cx.fillRect(-2.6,10.6,1.3,5.4);cx.fillStyle='rgba(0,0,0,.12)';cx.fillRect(1.8,10.4,1.6,6.2);
  cx.fillStyle='#f4f4f4';cx.beginPath();cx.moveTo(-1.6,9.6);cx.lineTo(.4,11.4);cx.lineTo(2.2,9.6);cx.closePath();cx.fill();
- cx.strokeStyle='#8a5a2a';cx.lineWidth=.45;cx.beginPath();cx.moveTo(-2.4,9.8);cx.lineTo(.4,12);cx.lineTo(2.9,9.8);cx.stroke();ol(.5);el(.4,12.6,1.4,1.2,'#4fe08a',1);ol(.8);
  cx.fillStyle=lg(15,18,'#3d72d6','#2a56a8');rr(-3.7,15.4,7.4,2.6,1,1);cx.fillStyle='#6b4224';cx.fillRect(-3.6,15.4,7.2,.9);
  if(sit)leg(.6,16.5,1.35,.2,'#2f5fb8',shoe);else if(air)leg(.6,16.5,.75,.05,'#2f5fb8',shoe);else leg(.6,16.5,sw*.7,sw*.7-bk2,'#2f5fb8',shoe);
  ol(.8);cx.fillStyle='#f2c296';rr(-1.1,7.8,2.4,2.2,1,1);
@@ -1095,11 +1115,14 @@ function drawTatu(t,run,roll,ang){
  el(12,18.2,.9,.9,'#111');el(17,20.8,.8,.6,'#3a2a1a');
  cx.fillStyle=lg(10,15,'#5fe07f','#238a3e');cx.beginPath();cx.arc(10.6,16,3,Math.PI,0);cx.closePath();fs();rr(12.6,15.3,3.2,1.2,.6,1);
 }
-function drawAmulet(){cx.strokeStyle='#c98a4a';cx.lineWidth=1.3;cx.beginPath();cx.moveTo(-6.5,-10);cx.quadraticCurveTo(0,-3.5,6.5,-10);cx.stroke();ol(.8);
- el(-5.6,5.6,2.8,1.8,'#2aa85e',1);el(5.6,5.6,2.8,1.8,'#2aa85e',1);
- cx.fillStyle=lg(-5,7,'#8af5b5','#22a058');cx.beginPath();cx.ellipse(0,1.5,6.6,5.9,0,0,7);fs();
- el(-3.2,-3.6,2.5,2.5,'#6ae89b',1);el(3.2,-3.6,2.5,2.5,'#6ae89b',1);el(-3,-3.4,1.05,1.05,'#1c100a');el(3.4,-3.4,1.05,1.05,'#1c100a');
- cx.strokeStyle='#1c100a';cx.lineWidth=.7;cx.beginPath();cx.arc(0,1.2,2.6,.35,Math.PI-.35);cx.stroke();el(-3,-.2,1.6,.9,'rgba(255,255,255,.7)')}
+function star(x,y,r,c){cx.fillStyle=c;cx.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;cx.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}cx.closePath();fs()}
+function drawAmulet(){const t=performance.now()/1000;
+ const g=cx.createRadialGradient(0,0,1,0,0,12);g.addColorStop(0,'rgba(150,255,175,.6)');g.addColorStop(1,'rgba(150,255,175,0)');cx.fillStyle=g;cx.fillRect(-12,-12,24,24);
+ ol(.9);cx.fillStyle=lg(-6,4,'#8af5a8','#238a3e');cx.beginPath();cx.arc(-1.5,3,7,Math.PI,0);cx.closePath();fs();
+ cx.fillStyle='#2fa84f';cx.beginPath();cx.moveTo(4.5,1.4);cx.lineTo(10.5,1.4);cx.quadraticCurveTo(11.4,3.6,9,4.2);cx.lineTo(4.5,4.2);cx.closePath();fs();
+ el(-1.5,-4.2,1.2,.9,'#2fa84f',1);ol(.6);star(-1.5,-.4,2.6,'#ffd23f');
+ el(-5,0,1.6,.8,'rgba(255,255,255,.55)');
+ ol(.5);const k=.75+.25*Math.sin(t*5);star(8,-6,1.8*k,'#fff6a0');star(-8.5,-5,1.3*(1.75-k),'#fff6a0')}
 function drawMacaco(t,run,hang,air){
  const s=run?Math.sin(t*18):0;
  if(hang){cx.save();cx.translate(0,-2);cx.rotate(Math.sin(t*3)*.12);cx.translate(0,2)}
@@ -1248,7 +1271,14 @@ function drawPlayer(now){
 function icon(k){
  ol(.8);
  if(k==='mag'){cx.lineWidth=4;cx.strokeStyle='#e2483d';cx.beginPath();cx.moveTo(-5,-6);cx.lineTo(-5,0);cx.arc(0,0,5,Math.PI,0,true);cx.lineTo(5,-6);cx.stroke();cx.fillStyle='#dfe6ee';cx.fillRect(-7,-8,4,3);cx.fillRect(3,-8,4,3)}
- else if(k==='mola'){cx.fillStyle='#2fa84f';rr(-7,-6,12,6,3,1);rr(-7,-3,15,4,2,1);cx.strokeStyle='#dfe6ee';cx.lineWidth=1.6;cx.beginPath();cx.moveTo(-4,1.5);for(let i=0;i<4;i++)cx.lineTo(i%2?-4:4,3+i*1.6);cx.stroke()}
+ else if(k==='mola'){cx.lineCap='round';
+  for(const[c,w]of[[OL,3.2],['#e6eef5',1.8]]){cx.strokeStyle=c;cx.lineWidth=w;cx.beginPath();cx.moveTo(-3.5,2.4);for(let i=1;i<=5;i++)cx.lineTo(i%2?4.5:-4.5,2.4+i*1.35);cx.lineTo(0,9.6);cx.stroke()}
+  ol(.8);cx.fillStyle='#8a96a6';rr(-6,9,12,2.2,1,1);
+  cx.fillStyle=lg(-7,1,'#ff7a6a','#c7342a');cx.beginPath();cx.moveTo(-8,1);cx.lineTo(-8,-4);cx.quadraticCurveTo(-7,-7.4,-3,-7.4);cx.lineTo(.2,-7.4);cx.quadraticCurveTo(1.2,-3.2,5,-2.6);cx.quadraticCurveTo(9.4,-2,9.4,1);cx.closePath();fs();
+  cx.fillStyle='#fff';rr(-8.6,.2,18.6,2.8,1.4,1);
+  cx.strokeStyle='#fff';cx.lineWidth=.9;cx.beginPath();cx.moveTo(-1.2,-5.8);cx.lineTo(1.6,-4.2);cx.moveTo(.4,-6.6);cx.lineTo(3.2,-3.8);cx.stroke();
+  cx.fillStyle='#ffd23f';cx.beginPath();cx.moveTo(-6.4,-4.6);cx.lineTo(-3.2,-5);cx.lineTo(-4.6,-2.8);cx.lineTo(-1.8,-3.2);cx.lineTo(-6,.2);cx.lineTo(-4.8,-2.1);cx.lineTo(-6.8,-1.8);cx.closePath();cx.fill();
+  cx.strokeStyle='rgba(255,255,255,.95)';cx.lineWidth=1.1;cx.beginPath();cx.moveTo(-10,3.5);cx.lineTo(-13,3.5);cx.moveTo(-9,6.5);cx.lineTo(-12.5,7);cx.moveTo(7,5);cx.lineTo(10.5,5.5);cx.stroke()}
  else if(k==='esc'){cx.fillStyle=lg(-8,8,'#8fd6ff','#2a8fd6');cx.beginPath();cx.moveTo(0,-8);cx.lineTo(7,-5);cx.quadraticCurveTo(7,4,0,8);cx.quadraticCurveTo(-7,4,-7,-5);cx.closePath();fs();cx.fillStyle='#fff';cx.fillRect(-1,-5,2,9);cx.fillRect(-4,-2,8,2)}
  else if(k==='jet'){cx.fillStyle='#ff6f59';cx.beginPath();cx.moveTo(-5,4);cx.lineTo(-3,9);cx.lineTo(-1,4);cx.moveTo(1,4);cx.lineTo(3,9);cx.lineTo(5,4);cx.fill();cx.fillStyle=lg(-7,4,'#eef2f6','#8d98a6');rr(-6,-7,5,11,2,1);rr(1,-7,5,11,2,1);cx.fillStyle='#ffcf3f';cx.fillRect(-6,-3,12,2)}
  else if(k==='cap'){cx.save();cx.scale(.46,.46);cx.translate(-1,20);drawCap(0,0);cx.restore()}
@@ -1444,7 +1474,7 @@ function hudPowers(){
   cx.save();cx.translate(22,wy+11);cx.scale(.72,.72);if(P.form==='tito')drawAmulet();else icon(P.form);cx.restore();
   cx.font='11px "Lilita One",Nunito,sans-serif';cx.textBaseline='middle';txt(FORM[P.form].n,36,wy+7);
   cx.font='9px "Lilita One",Nunito,sans-serif';
-  if(cd){cx.fillStyle='rgba(255,255,255,.25)';rr(36,wy+14,58,4,2);cx.fillStyle='#7dff9a';rr(36,wy+14,58*(1-P.wcd/8),4,2)}else txt(COARSE?'Sapinho: vira bicho':'Q troca · X ataca',36,wy+16);
+  if(cd){cx.fillStyle='rgba(255,255,255,.25)';rr(36,wy+14,58,4,2);cx.fillStyle='#7dff9a';rr(36,wy+14,58*(1-P.wcd/8),4,2)}else txt(COARSE?'Boné: vira bicho':'Q troca · X ataca',36,wy+16);
   cx.textBaseline='top'}
  let x=10;
  for(const[k,v]of list){
@@ -1528,7 +1558,7 @@ const DEX=[
  ['espada','Espada de peixe-espada','Pegue no rio ou derrotando um peixe-espada. Com X, o Tutui dá golpes de espada por 25 segundos. Muito forte contra os chefões.'],
  ['pai','Papai Herói','O pai do Tutui é um super-herói de capa vermelha. No Cânion, quando aparece um abismo gigante, ele chega voando, carrega o Tutui até o outro lado e derruba os bichos no caminho.'],
  ['mae','Mamãe','Na última fase, ela espera o Tutui com a lancheira: +1 vida e um escudo. No fim, papai e mamãe estão na porta do colégio.'],
- ['amulet','Amuleto do sapinho','Tutui achou um sapinho de pedra mágico na floresta. Toque nele (ou aperte Q) e escolha o bicho. Se levar uma batida transformado, volta a ser Tutui e o amuleto recarrega por 8 segundos.'],
+ ['amulet','Boné mágico','O boné verde do Tutui é mágico. Toque nele (ou aperte Q) e escolha o bicho: ele brilha e o Tutui vira onça, arara, tatu, macaco ou leão. Se levar uma batida transformado, volta a ser Tutui e o boné recarrega por 8 segundos.'],
  ['macaco','Macaco','Pule num cipó para se pendurar e pule de novo para ir ao próximo. Com X, joga uma banana que vai e volta.'],
  ['leao','Leão','O pulo mais alto de todos: sobe nos paredões. Com X, dá um rugido que derruba os bichos em volta.'],
  ['onca','Onça','Corre muito e pula alto. Com X, dá uma investida com as garras que derruba qualquer inimigo.'],
@@ -1557,7 +1587,7 @@ function boot(d){
  M=build(LV[0]);place(2*T+4,(LV[lvl].sy||13)*T-P.h);
  if(d.lvl!=null&&(d.lvl>0||d.score>0)&&d.lives>0){
   showOv('Tutui','Você tem um jogo em andamento.',`Continuar (fase ${d.lvl+1})`,()=>{score=d.score|0;lives=d.lives|0||3;startLevel(Math.min(d.lvl|0,LV.length-1))},'Novo jogo',newGame);
- }else showOv('Tutui: rumo ao colégio','Tutui está atrasado para a aula! Atravesse a selva, a floresta, o rio, os cipós, a caverna, o cânion, a savana, o céu e a noite. Use o amuleto do sapinho (Q) para virar onça, arara, tatu, macaco ou leão, ataque com X e conte com a Lumi, que te salva de uma batida.','Jogar',newGame);
+ }else showOv('Tutui: rumo ao colégio','Tutui está atrasado para a aula! Atravesse a selva, a floresta, o rio, os cipós, a caverna, o cânion, a savana, o céu e a noite. Use o boné mágico (Q) para virar onça, arara, tatu, macaco ou leão, ataque com X e conte com a Lumi, que te salva de uma batida.','Jogar',newGame);
  requestAnimationFrame(loop);
 }
 const hot=window.claude&&window.claude.hot;
