@@ -44,7 +44,12 @@ canvas{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:
 .ov[hidden]{display:none}
 .ov h2{font-size:clamp(30px,5vw,50px);color:var(--acc)}
 .ov p{margin:0;max-width:50ch}
-.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.big,.alt{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.big svg,.alt svg{width:30px;height:30px;flex:none}
+.ov .big{min-height:60px;font-size:18px;padding:12px 26px}
+.ov .alt{min-height:56px}
+.alt.shopb{background:#ff9a3c;color:#3a1600;border:0;box-shadow:0 4px 0 #b85a12}
 .big{background:var(--acc);color:#2a1d00;border:0;border-radius:999px;padding:12px 28px;min-height:48px;box-shadow:0 4px 0 #b88a00}
 .big:active{transform:translateY(3px);box-shadow:0 1px 0 #b88a00}
 .alt{background:transparent;color:var(--ink);border:2px solid var(--mut);border-radius:999px;padding:10px 24px;min-height:48px}
@@ -800,7 +805,28 @@ function newGame(){conts=3;score=0;lives=Math.min(5,3+(UPG.vida||0));bud.on=true
 
 const ov=$('ov'),ovB=$('ovB'),ovA=$('ovA'),ovM=$('ovM');
 ovM.addEventListener('click',()=>{audio();if(NET.role==='guest')leaveOnline();else{hideOv();menuMain()}});let ovAct=null,altAct=null;
-function showOv(t,p,b,act,alt,altFn){ovM.hidden=true;$('ovT').textContent=t;$('ovP').textContent=p;ovB.textContent=b;ovAct=act;ovA.hidden=!alt;if(alt){ovA.textContent=alt;altAct=altFn}ov.hidden=false;try{ovB.focus({preventScroll:true})}catch(e){}}
+
+// ícones dos botões (para quem ainda não lê)
+const IC={
+ play:'<path d="M7 4l13 8-13 8z" fill="currentColor"/>',
+ next:'<path d="M3 5l9 7-9 7zM12 5l9 7-9 7z" fill="currentColor"/>',
+ shop:'<path d="M3 9.5l2.2-5.5h13.6L21 9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M4.5 9.5h15V20h-15z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="12" cy="14.8" r="3.2" fill="#ffd23f" stroke="currentColor" stroke-width="1.6"/>',
+ redo:'<path d="M19.5 12.5A7.5 7.5 0 1 1 17 6.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M19.5 3v5.5H14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+ home:'<path d="M3 11.5L12 3.5l9 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v10h4.5v-6h3v6H18V10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>',
+ gear:'<circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+ one:'<circle cx="12" cy="7" r="4" fill="currentColor"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0z" fill="currentColor"/>',
+ two:'<circle cx="8" cy="7.5" r="3.4" fill="currentColor"/><circle cx="16.5" cy="6.5" r="3" fill="currentColor" opacity=".75"/><path d="M1.5 21a6.5 6.5 0 0 1 13 0z" fill="currentColor"/><path d="M12 20a5.5 5.5 0 0 1 11 0z" fill="currentColor" opacity=".75"/>',
+ brush:'<path d="M14 4l6 6-9 9H5v-6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 6l6 6" stroke="currentColor" stroke-width="2.2"/>',
+ back:'<path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+ exit:'<path d="M10 4H5v16h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 8l4 4-4 4M18 12H9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'};
+const icSvg=k=>IC[k]?`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`:'';
+function icFor(label){const l=(label||'').toLowerCase();
+ if(l.startsWith('próxima'))return'next';if(l.includes('lojinha'))return'shop';if(l.startsWith('recomeçar')||l.includes('início')||l.includes('de novo')||l.startsWith('tentar'))return'redo';
+ if(l.startsWith('menu'))return'home';if(l.startsWith('sair'))return'exit';if(l.startsWith('continuar')||l.startsWith('jogar')||l.startsWith('começar'))return'play';return''}
+function deco(el,label){if(!el)return;const k=icFor(label);el.innerHTML=icSvg(k)+'<span>'+String(label||'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')+'</span>';el.classList.toggle('shopb',k==='shop'&&el.classList.contains('alt'))}
+deco(ovM,'Menu');
+const MENU_IC={cont:'play',solo:'play',online:'two',shop:'shop',cfg:'gear',criar:'brush',back:'back',go:'play',host:'two',join:'two',rehost:'redo',rejoin:'redo',again:'redo',out:'exit',see:'two'};
+function showOv(t,p,b,act,alt,altFn){ovM.hidden=true;$('ovT').textContent=t;$('ovP').textContent=p;deco(ovB,b);ovAct=act;ovA.hidden=!alt;if(alt){deco(ovA,alt);altAct=altFn}ov.hidden=false;try{ovB.focus({preventScroll:true})}catch(e){}}
 function hideOv(){ov.hidden=true;try{cv.focus({preventScroll:true})}catch(e){}}
 ovB.addEventListener('click',()=>{audio();if(COARSE)goFull();ovAct&&ovAct()});
 ovA.addEventListener('click',()=>{audio();altAct&&altAct()});
@@ -1698,7 +1724,7 @@ function saveCfg(){try{localStorage.setItem('tutui-cfg',JSON.stringify(CFG))}cat
 document.body.classList.toggle('bigpad',!!CFG.big);
 const menuEl=$('menu');let menuActs={};
 menuEl.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled&&menuActs[b.dataset.a]){audio();menuActs[b.dataset.a](b)}});
-function showMenu(html,acts){menuEl.innerHTML=html;menuActs=acts||{};menuEl.hidden=false;ov.hidden=true}
+function showMenu(html,acts){menuEl.innerHTML=html;menuActs=acts||{};for(const b of menuEl.querySelectorAll('.big[data-a],.alt[data-a]')){const k=MENU_IC[b.dataset.a];if(k&&!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',icSvg(k))}menuEl.hidden=false;ov.hidden=true}
 function hideMenu(){menuEl.hidden=true}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 function menuMain(){if(window.__swPending&&!NET.peer){location.reload();return}state='title';hideOv();let sv=null;try{sv=JSON.parse(localStorage.getItem('tutui-save')||'null')}catch(e){}
@@ -1710,7 +1736,7 @@ function menuMain(){if(window.__swPending&&!NET.peer){location.reload();return}s
  ${NET.role==='host'&&NET.peer?`<button class="alt" data-a="online">Sala ${esc(NET.code)} aberta · ver</button>`:''}
  <button class="alt" data-a="cfg">Configurações</button>
  <button class="alt" data-a="criar">Modo criativo · em breve</button></div>
- <p class="mut" id="mmsg"></p><p class="mut" style="font-size:13px">versão 1.3</p>`,
+ <p class="mut" id="mmsg"></p><p class="mut" style="font-size:13px">versão 1.3.1</p>`,
  {cont:()=>{score=sv.score|0;lives=sv.lives|0||3;conts=sv.conts!=null?sv.conts|0:3;bud.on=true;if(COARSE)goFull();startLevel(Math.min(sv.lvl|0,LV.length-1))},
   solo:()=>{if(COARSE)goFull();newGame()},online:menuOnline,cfg:menuCfg,shop:()=>menuShop(),
   criar:()=>{$('mmsg').textContent='O modo criativo vem na próxima versão: você vai montar suas próprias fases com blocos, moedas e bichos.'}})}
