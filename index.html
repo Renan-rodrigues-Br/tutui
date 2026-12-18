@@ -195,6 +195,7 @@ kbd{font:700 14px Nunito,sans-serif;background:#f3fbe9;color:#0e3b2c;border-radi
     <div><h3>Pausar</h3><p><kbd>P</kbd> ou <kbd>Esc</kbd>. No celular, use os botões na tela.</p></div>
     <div><h3>Atacar</h3><p><kbd>X</kbd>, <kbd>J</kbd> ou <kbd>K</kbd>: bolhas, garras, penas, rolar, banana ou rugido, conforme o bicho. No celular, o botão vermelho.</p></div>
     <div><h3>Transformar</h3><p><kbd>Q</kbd>, <kbd>E</kbd> ou <kbd>C</kbd> troca de bicho; <kbd>1</kbd> a <kbd>6</kbd> escolhe direto. No celular, toque no botão roxo do boné e escolha o bicho.</p></div>
+    <div><h3>Controle</h3><p>Xbox ou PlayStation: é só ligar (USB ou Bluetooth) e apertar um botão. Analógico ou setas move, <kbd>A</kbd>/<kbd>✕</kbd> pula, <kbd>X</kbd>/<kbd>□</kbd> ou <kbd>B</kbd>/<kbd>○</kbd> ataca, <kbd>Y</kbd>/<kbd>△</kbd> ou <kbd>LB</kbd> <kbd>RB</kbd> troca de bicho, <kbd>Start</kbd>/<kbd>Options</kbd> pausa. Nos menus, <kbd>A</kbd>/<kbd>✕</kbd> confirma. <span id="gpSt"></span></p></div>
     <div><h3>Recorde</h3><p>Melhor pontuação: <span class="rec" id="best">0</span></p></div>
   </div>
 </section>
@@ -902,6 +903,50 @@ addEventListener('keydown',e=>{
  if((e.code==='KeyP'||e.code==='Escape')&&(state==='play'||state==='pause')){e.preventDefault();togglePause()}
 });
 addEventListener('keyup',e=>{const k=KM[e.code];if(k)keys[k]=0});
+// ---------- controle (Xbox / PlayStation): plug and play pela Gamepad API ----------
+// Os dois usam o mapeamento padrão do navegador: 0 A/✕, 1 B/○, 2 X/□, 3 Y/△, 4 LB/L1, 5 RB/R1, 8 Back/Share, 9 Start/Options, 12-15 setas.
+const GP={prev:[],on:false,name:''};
+function gpName(id){id=String(id||'').toLowerCase();return /054c|playstation|dualshock|dualsense|wireless controller/.test(id)?'PlayStation':/xbox|045e|xinput/.test(id)?'Xbox':'Controle'}
+addEventListener('gamepadconnected',e=>{GP.on=true;GP.name=gpName(e.gamepad.id);const st=$('gpSt');if(st)st.textContent='('+GP.name+' conectado)';gpToast(GP.name+' conectado')});
+addEventListener('gamepaddisconnected',()=>{GP.on=false;TCH0.l=TCH0.r=TCH0.j=TCH0.f=0;const st=$('gpSt');if(st)st.textContent='';gpToast('Controle desconectado')});
+function gpToast(t){let el=$('gpToast');if(!el){el=document.createElement('div');el.id='gpToast';el.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#0e3b2c;color:#fff;font:800 15px Nunito,sans-serif;padding:8px 16px;border-radius:12px;z-index:99;box-shadow:0 4px 0 #062218;transition:opacity .4s';document.body.appendChild(el)}el.textContent='🎮 '+t;el.style.opacity=1;clearTimeout(el._t);el._t=setTimeout(()=>el.style.opacity=0,2200)}
+function gpMenuBtns(){const ovs=[...document.querySelectorAll('.ov')].filter(o=>!o.hidden&&o.offsetParent!==null);const top=ovs[ovs.length-1];if(!top)return[];
+ return [...top.querySelectorAll('button,a[href],input,select')].filter(x=>!x.disabled&&!x.hidden&&x.offsetParent!==null&&x.getClientRects().length)}
+let gpRep=0;
+function gpMenu(g,b,pr){
+ const list=gpMenuBtns();if(!list.length)return;
+ const ay=g.axes[1]||0,ax=g.axes[0]||0,now=performance.now();
+ let d=0;if(pr(13)||pr(15))d=1;else if(pr(12)||pr(14))d=-1;else if((Math.abs(ay)>.6||Math.abs(ax)>.6)&&now>gpRep){d=(Math.abs(ay)>Math.abs(ax)?ay:ax)>0?1:-1;gpRep=now+220}
+ if(Math.abs(ay)<.3&&Math.abs(ax)<.3)gpRep=0;
+ let i=list.indexOf(document.activeElement);
+ if(d){i=i<0?0:(i+d+list.length)%list.length;list[i].focus({preventScroll:true});return}
+ if(pr(0)){(i>=0?list[i]:list[0]).click();return}
+ if(pr(1)){const back=list.find(x=>/voltar|fechar|cancelar|sair|menu/i.test(x.textContent||x.getAttribute('aria-label')||''));if(back)back.click()}
+}
+function gpPoll(){
+ const pads=navigator.getGamepads?navigator.getGamepads():[];let g=null;for(const p of pads)if(p&&p.connected){g=p;break}
+ if(g){
+  if(!GP.on){GP.on=true;GP.name=gpName(g.id)}
+  const b=i=>!!(g.buttons[i]&&(g.buttons[i].pressed||g.buttons[i].value>.5)),pr=i=>b(i)&&!GP.prev[i];
+  const ax=g.axes[0]||0;
+  TCH0.l=(ax<-.35||b(14))?1:0;TCH0.r=(ax>.35||b(15))?1:0;
+  const jump=b(0)||b(12),atk=b(2)||b(1)||b(7)||b(6);
+  if(state==='play'){
+   if(jump&&!TCH0.j)jp=true;TCH0.j=jump?1:0;
+   if(atk&&!TCH0.f)fp=true;TCH0.f=atk?1:0;
+   if(pr(3)||pr(4)||pr(5))qp=true;
+   if(pr(9)||pr(8))togglePause();
+  }else{
+   TCH0.j=TCH0.f=0;
+   // menus: setas/analógico escolhem o botão, A/✕ confirma, B/○ volta, Start retoma a pausa
+   if(state==='pause'&&pr(9)){togglePause()}
+   else gpMenu(g,b,pr);
+  }
+  GP.prev=g.buttons.map((x,i)=>b(i));
+ }
+ requestAnimationFrame(gpPoll);
+}
+requestAnimationFrame(gpPoll);
 addEventListener('blur',()=>{keys.l=keys.r=keys.j=keys.f=keys.q=0;tch.l=tch.r=tch.j=tch.f=tch.q=0;if(state==='play')togglePause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play')togglePause()});
 
