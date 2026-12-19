@@ -1,0 +1,4 @@
+Testes automáticos do Tutui (precisam de Python + Playwright).
+  python3 -m http.server 8791        (na pasta do jogo)
+  python3 testes/fases.py http://localhost:8791/index.html /tmp/fotos   -> entra nas 9 fases, anda e pula; falha se der erro
+  python3 testes/foto.py http://localhost:8791/index.html Rio 40 rio.png -> foto de uma fase numa posição
