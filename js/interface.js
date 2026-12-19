@@ -16,7 +16,7 @@ const PLAT={on:false,cg:false,mute:false,adOn:false,lastPlay:null,
  invite(code){try{return this.on?this.sdk.game.inviteLink({sala:code}):''}catch(e){return''}},
  param(n){try{return this.on?this.sdk.game.getInviteParam(n):null}catch(e){return null}}};
 function offerReward(label,onOk){if(!PLAT.on)return;deco(ovR,label);ovR.innerHTML=icSvg('tv')+ovR.querySelector('span').outerHTML;ovR.hidden=false;ovR.disabled=false;
- rewAct=()=>{ovR.disabled=true;PLAT.ad('rewarded').then(ok=>{ovR.disabled=false;if(ok){ovR.hidden=true;onOk()}else{const c=PLAT.lastErr;if(c==='adsDisabled'||c==='adblock'){ovR.hidden=true}ovR.querySelector('span').textContent=c==='adCooldown'?'Espere um pouquinho e tente de novo':'Anúncio indisponível agora'}})}}
+ rewAct=()=>{ovR.disabled=true;PLAT.ad('rewarded').then(ok=>{ovR.disabled=false;if(ok){ovR.hidden=true;onOk()}else{const c=PLAT.lastErr;if(c==='adsDisabled'||c==='adblock'){ovR.hidden=true}ovR.querySelector('span').textContent=c==='adCooldown'?__("Espere um pouquinho e tente de novo"):__("Anúncio indisponível agora")}})}}
 // ícones dos botões (para quem ainda não lê)
 const IC={
  play:'<path d="M7 4l13 8-13 8z" fill="currentColor"/>',
@@ -32,11 +32,11 @@ const IC={
  tv:'<rect x="2.5" y="5" width="19" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 8.5l5 3-5 3z" fill="currentColor"/><path d="M8 21h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
  exit:'<path d="M10 4H5v16h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M14 8l4 4-4 4M18 12H9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'};
 const icSvg=k=>IC[k]?`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`:'';
-function icFor(label){const l=(label||'').toLowerCase();
- if(l.startsWith('próxima'))return'next';if(l.includes('lojinha'))return'shop';if(l.startsWith('recomeçar')||l.includes('início')||l.includes('de novo')||l.startsWith('tentar'))return'redo';
- if(l.startsWith('menu'))return'home';if(l.startsWith('sair'))return'exit';if(l.startsWith('continuar')||l.startsWith('jogar')||l.startsWith('começar'))return'play';return''}
+function icFor(label){const l=(label||'').toLowerCase(),has=(...w)=>w.some(x=>l.includes(x)),st=(...w)=>w.some(x=>l.startsWith(x));
+ if(st('próxima','next','siguiente'))return'next';if(has('lojinha','shop','tiendita'))return'shop';if(st('recomeçar','restart','reiniciar','tentar')||has('início','de novo','start over','play again','again','desde el inicio','otra vez'))return'redo';
+ if(st('menu','menú'))return'home';if(st('sair','leave','salir'))return'exit';if(st('continuar','continue','seguir','jogar','play','jugar','começar','start','empezar'))return'play';return''}
 function deco(el,label){if(!el)return;const k=icFor(label);el.innerHTML=icSvg(k)+'<span>'+String(label||'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')+'</span>';el.classList.toggle('shopb',k==='shop'&&el.classList.contains('alt'))}
-deco(ovM,'Menu');
+deco(ovM,__("Menu"));
 const MENU_IC={cont:'play',solo:'play',online:'two',shop:'shop',cfg:'gear',criar:'brush',back:'back',go:'play',host:'two',join:'two',rehost:'redo',rejoin:'redo',again:'redo',out:'exit',see:'two'};
 function showOv(t,p,b,act,alt,altFn){ovM.hidden=true;ovR.hidden=true;$('ovT').textContent=t;$('ovP').textContent=p;deco(ovB,b);ovAct=act;ovA.hidden=!alt;if(alt){deco(ovA,alt);altAct=altFn}ov.hidden=false;try{ovB.focus({preventScroll:true})}catch(e){}}
 function hideOv(){ov.hidden=true;try{cv.focus({preventScroll:true})}catch(e){}}
@@ -45,12 +45,12 @@ ovA.addEventListener('click',()=>{audio();altAct&&altAct()});
 
 function togglePause(){
  if(NET.role==='guest')return;
- if(state==='play'){state='pause';showOv('Pausado','O colégio espera por você.'+(NET.role==='host'&&NET.peer?' Sala '+NET.code+': o parceiro entra (ou volta) com este código.':''),'Continuar',()=>{state='play';hideOv()},M.cre?'Limpar o mapa':'Recomeçar fase',M.cre?()=>{if(!ovA.dataset.ok){ovA.dataset.ok=1;deco(ovA,'Tem certeza? Toque de novo');return}delete ovA.dataset.ok;try{localStorage.removeItem('tutui-criativo')}catch(e){}startCreative()}:()=>startLevel(lvl));ovM.hidden=false;delete ovA.dataset.ok}
+ if(state==='play'){state='pause';showOv(__("Pausado"),__("O colégio espera por você.")+(NET.role==='host'&&NET.peer?__(" Sala ")+NET.code+__(": o parceiro entra (ou volta) com este código."):''),__("Continuar"),()=>{state='play';hideOv()},M.cre?__("Limpar o mapa"):__("Recomeçar fase"),M.cre?()=>{if(!ovA.dataset.ok){ovA.dataset.ok=1;deco(ovA,__("Tem certeza? Toque de novo"));return}delete ovA.dataset.ok;try{localStorage.removeItem('tutui-criativo')}catch(e){}startCreative()}:()=>startLevel(lvl));ovM.hidden=false;delete ovA.dataset.ok}
  else if(state==='pause'){state='play';hideOv()}
 }
 $('bPause').addEventListener('click',togglePause);
-$('bMute').addEventListener('click',e=>{muted=!muted;e.currentTarget.classList.toggle('off',muted);e.currentTarget.setAttribute('aria-label',muted?'Efeitos de som desligados':'Efeitos de som ligados')});
-function setMus(off){musicOff=off;$('bMus').classList.toggle('off',off);$('bMus').setAttribute('aria-label',off?'Música desligada':'Música ligada');try{localStorage.setItem('tutui-music',off?'0':'1')}catch(e){}}
+$('bMute').addEventListener('click',e=>{muted=!muted;e.currentTarget.classList.toggle('off',muted);e.currentTarget.setAttribute('aria-label',muted?__("Efeitos de som desligados"):__("Efeitos de som ligados"))});
+function setMus(off){musicOff=off;$('bMus').classList.toggle('off',off);$('bMus').setAttribute('aria-label',off?__("Música desligada"):__("Música ligada"));try{localStorage.setItem('tutui-music',off?'0':'1')}catch(e){}}
 $('bMus').addEventListener('click',()=>setMus(!musicOff));
 try{if(localStorage.getItem('tutui-music')==='0')setMus(true)}catch(e){}
 function fit(){const r=cv.getBoundingClientRect();if(!r.width||!r.height)return;const dpr=Math.min(2,window.devicePixelRatio||1);
@@ -78,9 +78,9 @@ addEventListener('keyup',e=>{const k=KM[e.code];if(k)keys[k]=0});
 // ---------- controle (Xbox / PlayStation): plug and play pela Gamepad API ----------
 // Os dois usam o mapeamento padrão do navegador: 0 A/✕, 1 B/○, 2 X/□, 3 Y/△, 4 LB/L1, 5 RB/R1, 8 Back/Share, 9 Start/Options, 12-15 setas.
 const GP={prev:[],on:false,name:''};
-function gpName(id){id=String(id||'').toLowerCase();return /054c|playstation|dualshock|dualsense|wireless controller/.test(id)?'PlayStation':/xbox|045e|xinput/.test(id)?'Xbox':'Controle'}
-addEventListener('gamepadconnected',e=>{GP.on=true;GP.name=gpName(e.gamepad.id);const st=$('gpSt');if(st)st.textContent='('+GP.name+' conectado)';gpToast(GP.name+' conectado')});
-addEventListener('gamepaddisconnected',()=>{GP.on=false;TCH0.l=TCH0.r=TCH0.j=TCH0.f=0;const st=$('gpSt');if(st)st.textContent='';gpToast('Controle desconectado')});
+function gpName(id){id=String(id||'').toLowerCase();return /054c|playstation|dualshock|dualsense|wireless controller/.test(id)?__("PlayStation"):/xbox|045e|xinput/.test(id)?__("Xbox"):__('Controle')}
+addEventListener('gamepadconnected',e=>{GP.on=true;GP.name=gpName(e.gamepad.id);const st=$('gpSt');if(st)st.textContent='('+GP.name+__(" conectado)");gpToast(GP.name+__(" conectado"))});
+addEventListener('gamepaddisconnected',()=>{GP.on=false;TCH0.l=TCH0.r=TCH0.j=TCH0.f=0;const st=$('gpSt');if(st)st.textContent='';gpToast(__('Controle desconectado'))});
 function gpToast(t){let el=$('gpToast');if(!el){el=document.createElement('div');el.id='gpToast';el.style.cssText='position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#0e3b2c;color:#fff;font:800 15px Nunito,sans-serif;padding:8px 16px;border-radius:12px;z-index:99;box-shadow:0 4px 0 #062218;transition:opacity .4s';document.body.appendChild(el)}el.textContent='🎮 '+t;el.style.opacity=1;clearTimeout(el._t);el._t=setTimeout(()=>el.style.opacity=0,2200)}
 function gpMenuBtns(){const ovs=[...document.querySelectorAll('.ov')].filter(o=>!o.hidden&&o.offsetParent!==null);const top=ovs[ovs.length-1];if(!top)return[];
  return [...top.querySelectorAll('button,a[href],input,select')].filter(x=>!x.disabled&&!x.hidden&&x.offsetParent!==null&&x.getClientRects().length)}
@@ -138,7 +138,7 @@ window.__pickHide=()=>togglePick(false);
 const ATKO='stroke="#1c100a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
 const ATK={
  tito:`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="13" fill="#d6f3ff" ${ATKO}/><circle cx="20" cy="20" r="9.5" fill="none" stroke="#8fd6ff" stroke-width="2"/><ellipse cx="15" cy="14.5" rx="4" ry="2.6" fill="#fff"/></svg>`,
- onca:`<svg viewBox="0 0 40 40"><ellipse cx="20" cy="26" rx="9.5" ry="8" fill="#fff" ${ATKO}/><circle cx="8.5" cy="16" r="4.2" fill="#fff" ${ATKO}/><circle cx="15" cy="9" r="4.2" fill="#fff" ${ATKO}/><circle cx="25" cy="9" r="4.2" fill="#fff" ${ATKO}/><circle cx="31.5" cy="16" r="4.2" fill="#fff" ${ATKO}/></svg>`,
+ onca:__t(["<svg viewBox=\"0 0 40 40\"><ellipse cx=\"20\" cy=\"26\" rx=\"9.5\" ry=\"8\" fill=\"#fff\" ","/><circle cx=\"8.5\" cy=\"16\" r=\"4.2\" fill=\"#fff\" ","/><circle cx=\"15\" cy=\"9\" r=\"4.2\" fill=\"#fff\" ","/><circle cx=\"25\" cy=\"9\" r=\"4.2\" fill=\"#fff\" ","/><circle cx=\"31.5\" cy=\"16\" r=\"4.2\" fill=\"#fff\" ","/></svg>"],ATKO,ATKO,ATKO,ATKO,ATKO),
  arara:`<svg viewBox="0 0 40 40"><path d="M7 33 Q12 11 33 6 Q29 27 7 33Z" fill="#3a86ff" ${ATKO}/><path d="M8 32 L27 12" stroke="#ffd23f" stroke-width="3" stroke-linecap="round"/></svg>`,
  tatu:`<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="#d9b48a" ${ATKO}/><path d="M10 10 Q20 20 10 30 M20 6 Q26 20 20 34 M30 10 Q34 20 30 30" fill="none" stroke="#6e5236" stroke-width="2.2"/></svg>`,
  macaco:`<svg viewBox="0 0 40 40"><path d="M8 11 Q9 33 33 31 Q35 28 31 26.5 Q15 27 13.5 9 Z" fill="#ffe04a" ${ATKO}/><path d="M9 10 L7 5" stroke="#6b4a2b" stroke-width="4" stroke-linecap="round"/></svg>`,

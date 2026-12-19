@@ -18,7 +18,7 @@ const TH={
 };
 
 const LV=[
- {name:'Selva',th:'selva',W:120,boss:'queen',team:[[5,9,12]],
+ {name:__("Selva"),th:'selva',W:120,boss:'queen',team:[[5,9,12]],
   gaps:[[24,3],[50,4],[84,3]],
   plats:[[14,9,4],[23,8,5],[33,6,3],[48,9,6],[60,9,4],[66,7,4],[78,9,4],[88,7,4]],
   blocks:[[40,11,2,2],[96,10,2,3],[98,8,2,5]],
@@ -27,7 +27,7 @@ const LV=[
   coins:[[6,11,3],[104,11,5]],
   mounts:[['cap',9],['tuc',80],['car',34]],
   items:[['lumi',70,10],['mag',28,10],['esc',46,10],['mola',63,11],['jet',91,10],['esc',121,10]]},
- {name:'Cânion',th:'canion',W:140,boss:'rex',dad:{trig:136,gx:142,n:13},
+ {name:__("Cânion"),th:'canion',W:140,boss:'rex',dad:{trig:136,gx:142,n:13},
   gaps:[[20,4],[38,3],[56,5],[75,4],[95,6],[118,3]],
   plats:[[19,9,6],[36,8,3],[44,9,4],[55,8,3],[59,8,3],[66,7,4],[74,9,6],[85,8,4],[94,9,2],[98,7,2],[102,9,2],[110,8,5],[124,9,4]],
   blocks:[[30,11,3,2],[50,10,2,3],[130,9,2,4]],
@@ -36,7 +36,7 @@ const LV=[
   coins:[[8,11,4],[132,7,2]],
   mounts:[['tuc',11],['cap',63],['car',104]],
   items:[['lumi',99,5],['jet',41,10],['mag',80,10],['esc',105,11],['mola',116,11],['mola',141,10]]},
- {name:'Noite',th:'noite',W:150,boss:['mother','snake'],mom:9,team:[[6,11,14]],
+ {name:__("Noite"),th:'noite',W:150,boss:['mother','snake'],mom:9,team:[[6,11,14]],
   gaps:[[18,5],[34,4],[52,6],[70,3],[82,7],[104,5],[122,4],[134,3]],
   plats:[[17,8,2],[21,9,2],[33,8,6],[50,9,2],[54,7,2],[58,9,2],[68,8,7],[81,9,2],[85,7,2],[89,9,2],[100,9,3],[106,7,3],[112,9,4],[121,8,6],[133,9,2]],
   blocks:[],
@@ -46,12 +46,12 @@ const LV=[
   mounts:[['cap',8],['tuc',66],['nave',40]],
   items:[['lumi',107,5],['esc',24,11],['mag',45,10],['jet',80,10],['mola',111,11],['esc',128,10],['jet',151,9]]}
 ];
-const ITEM={espada:{n:'Espada de peixe-espada',d:25},lumi:{n:'Lumi',d:0},mag:{n:'Ímã',d:12},mola:{n:'Tênis-mola',d:12},esc:{n:'Escudo',d:0},jet:{n:'Jetpack',d:6}};
+const ITEM={espada:{n:__("Espada de peixe-espada"),d:25},lumi:{n:__("Lumi"),d:0},mag:{n:__("Ímã"),d:12},mola:{n:__("Tênis-mola"),d:12},esc:{n:__("Escudo"),d:0},jet:{n:__("Jetpack"),d:6}};
 const ED={crab:{w:22,h:14,sp:45,hp:1,pts:150},jelly:{w:20,h:22,sp:0,hp:1,pts:200},octo:{w:24,h:22,sp:0,hp:2,pts:250},sword:{w:32,h:12,sp:0,hp:1,pts:300},ant:{w:20,h:12,sp:70,hp:1,pts:100},dino:{w:30,h:26,sp:40,hp:2,pts:300},ufo:{w:26,h:16,sp:0,hp:1,pts:250}};
-const BN={queen:'Formiga Rainha',rex:'Rex, o T-Rex',mother:'Nave-mãe',octo:'Polvo Gigante',snake:'Sucuri Gigante'};
+const BN={queen:__("Formiga Rainha"),rex:__("Rex, o T-Rex"),mother:__("Nave-mãe"),octo:__("Polvo Gigante"),snake:__("Sucuri Gigante")};
 const FLOAT={ufo:1,jelly:1,octo:1,sword:1};
 function rioLevel(){
- const W=200,E={name:'Rio',th:'rio',W,boss:'octo',noExt:1,sy:4,water:{x0:14,top:4*T},gaps:[],plats:[],blocks:[[0,4,14,9]],spikes:[],enemies:[],coins:[[3,3,4]],mounts:[],items:[['espada',19,9],['lumi',102,5]]};
+ const W=200,E={name:__("Rio"),th:'rio',W,boss:'octo',noExt:1,sy:4,water:{x0:14,top:4*T},gaps:[],plats:[],blocks:[[0,4,14,9]],spikes:[],enemies:[],coins:[[3,3,4]],mounts:[],items:[['espada',19,9],['lumi',102,5]]};
  let seed=4242;const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};const pick=a=>a[Math.floor(rnd()*a.length)];
  const kinds=['rocks','jelly','crab','sword','octo','tunnel'];
  for(let x=22,k=0;x<W-14;x+=12,k++){const t=k<4?kinds[[2,1,3,0][k]]:pick(kinds);
@@ -68,7 +68,7 @@ function rioLevel(){
 LV.splice(1,0,rioLevel());
 function seeded(n){let seed=n;return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
 function forestLevel(){
- const W=172,E={team:[[5,9,12]],name:'Floresta da Onça',th:'floresta',W,boss:null,noExt:1,need:'onca',hint:'Esta fase pede a ONÇA! Aperte Q até virar onça. Com X ela corta os cipós de espinho, e o pulo dela passa os buracos grandes.',
+ const W=172,E={team:[[5,9,12]],name:__("Floresta da Onça"),th:'floresta',W,boss:null,noExt:1,need:'onca',hint:__("Esta fase pede a ONÇA! Aperte Q até virar onça. Com X ela corta os cipós de espinho, e o pulo dela passa os buracos grandes."),
   gaps:[],plats:[],blocks:[],spikes:[],enemies:[],coins:[[4,11,4]],mounts:[],items:[['lumi',86,9],['esc',40,9]],vines:[],cracks:[]};
  for(let x=14,k=0;x<W-14;x+=14,k++){const t=k%3;
   if(t===0){E.vines.push([x+6,0,2,13]);E.enemies.push([x+2,12,'ant']);E.coins.push([x+9,11,3])}
@@ -76,7 +76,7 @@ function forestLevel(){
   else{E.blocks.push([x+2,11,2,2]);E.vines.push([x+7,0,2,13]);E.coins.push([x+10,11,2]);E.enemies.push([x+11,12,'ant'])}}
  return E}
 function caveLevel(){
- const W=170,E={name:'Caverna do Tatu',th:'caverna',W,boss:null,noExt:1,need:'tatu',hint:'Esta fase pede o TATU! Aperte Q até virar tatu. Com X ele vira bola: quebra as pedras rachadas e passa pelos túneis de espinhos.',
+ const W=170,E={name:__("Caverna do Tatu"),th:'caverna',W,boss:null,noExt:1,need:'tatu',hint:__("Esta fase pede o TATU! Aperte Q até virar tatu. Com X ele vira bola: quebra as pedras rachadas e passa pelos túneis de espinhos."),
   gaps:[],plats:[],blocks:[[0,0,W,2]],spikes:[],enemies:[],coins:[[4,11,4]],mounts:[],items:[['lumi',95,9],['esc',50,9]],vines:[],cracks:[]};
  for(let x=14,k=0;x<W-16;x+=15,k++){const t=k%3;
   if(t===0){E.cracks.push([x+6,2,2,11]);E.enemies.push([x+2,12,'ant']);E.coins.push([x+9,11,3])}
@@ -84,7 +84,7 @@ function caveLevel(){
   else{E.cracks.push([x+8,2,2,11]);E.enemies.push([x+3,12,'dino']);E.coins.push([x+11,11,3])}}
  return E}
 function skyLevel(){
- const W=184,E={name:'Céu da Arara',th:'ceu',W,boss:null,noExt:1,need:'arara',hint:'Esta fase pede a ARARA! Aperte Q até virar arara e segure o pulo para voar por cima dos abismos e das torres.',
+ const W=184,E={name:__("Céu da Arara"),th:'ceu',W,boss:null,noExt:1,need:'arara',hint:__("Esta fase pede a ARARA! Aperte Q até virar arara e segure o pulo para voar por cima dos abismos e das torres."),
   gaps:[],plats:[],blocks:[],spikes:[],enemies:[],coins:[[4,11,4]],mounts:[['nave',48]],items:[['lumi',100,6],['esc',58,6]],vines:[],cracks:[]};
  for(let x=12,k=0;x<W-22;x+=18,k++){
   E.gaps.push([x+4,12]);E.coins.push([x+6,7,8]);
@@ -95,14 +95,14 @@ function skyLevel(){
 LV.splice(1,0,forestLevel());LV.splice(3,0,caveLevel());LV.splice(5,0,skyLevel());
 TH.mata=Object.assign({},TH.floresta,{s1:'#3f9ad8',s2:'#c8f0c0',h1:'#4a9a52',tr:'#2a6f34'});
 function monkeyLevel(){
- const W=180,E={name:'Cipós do Macaco',th:'mata',W,boss:null,noExt:1,need:'macaco',banana:1,hint:'Esta fase pede o MACACO! Toque no boné mágico e escolha o macaco. Pule no cipó para se pendurar e pule de novo para ir ao próximo. Com X ele joga banana.',
+ const W=180,E={name:__("Cipós do Macaco"),th:'mata',W,boss:null,noExt:1,need:'macaco',banana:1,hint:__("Esta fase pede o MACACO! Toque no boné mágico e escolha o macaco. Pule no cipó para se pendurar e pule de novo para ir ao próximo. Com X ele joga banana."),
   gaps:[],plats:[],blocks:[],spikes:[],enemies:[],coins:[[4,11,4]],mounts:[],items:[['lumi',92,9],['esc',48,9]],vines:[],cracks:[],lianas:[]};
  for(let x=14,k=0;x<W-18;x+=17,k++){const t=k%3;
   if(t<2){const c=x+3,n=t===0?11:14;E.gaps.push([c,n]);for(let v=c+2;v<c+n-1;v+=3)E.lianas.push([v,0,11]);E.coins.push([c+1,6,n-2]);E.enemies.push([x+1,12,'ant'])}
   else{E.plats.push([x+3,9,4],[x+9,7,4]);E.enemies.push([x+6,12,'dino'],[x+13,12,'ant']);E.coins.push([x+9,6,4])}}
  return E}
 function lionLevel(){
- const W=186,E={team:[[5,9,12]],name:'Savana do Leão',th:'savana',W,boss:null,noExt:1,need:'leao',hint:'Esta fase pede o LEÃO! Toque no boné mágico e escolha o leão. Segure o pulo para subir nos paredões altos. O rugido (X) derruba os bichos em volta.',
+ const W=186,E={team:[[5,9,12]],name:__("Savana do Leão"),th:'savana',W,boss:null,noExt:1,need:'leao',hint:__("Esta fase pede o LEÃO! Toque no boné mágico e escolha o leão. Segure o pulo para subir nos paredões altos. O rugido (X) derruba os bichos em volta."),
   gaps:[],plats:[],blocks:[],spikes:[],enemies:[],coins:[[4,11,4]],mounts:[],items:[['lumi',98,10],['esc',52,10]],vines:[],cracks:[]};
  for(let x=14,k=0;x<W-18;x+=17,k++){const t=k%3;
   if(t===0){E.blocks.push([x+7,7,3,6]);E.coins.push([x+7,6,3]);E.enemies.push([x+2,12,'ant'],[x+12,12,'dino'])}
@@ -111,13 +111,13 @@ function lionLevel(){
  return E}
 LV.splice(3,0,monkeyLevel());LV.splice(6,0,lionLevel());
 const NLV=LV.length;
-LV.push({name:'Modo criativo',th:'selva',W:150,boss:null,noExt:1,creative:1,need:'car',hint:'Modo criativo: nada te machuca! Escolha algo na barra de cima e toque no mapa para colocar. A borracha apaga.',
+LV.push({name:__("Modo criativo"),th:'selva',W:150,boss:null,noExt:1,creative:1,need:'car',hint:__("Modo criativo: nada te machuca! Escolha algo na barra de cima e toque no mapa para colocar. A borracha apaga."),
  gaps:[],plats:[[13,9,4]],blocks:[],spikes:[],enemies:[[46,12,'ant']],coins:[[5,11,4]],mounts:[['cap',8],['car',11],['tuc',19],['nave',23]],
  items:[['mola',27,11],['jet',29,11],['mag',31,11],['esc',33,11],['espada',35,11],['lumi',37,11]],vines:[],cracks:[],lianas:[[41,0,9]]});
 const CRE_I=LV.length-1;
 const REX={a:'#d4884a',b:'#7a3f1c',belly:'#f3d7a6',sp:'#2f6f9a'},DINO={a:'#7ad35e',b:'#2f8a3c',belly:'#e3f5b5',sp:'#ff9a3c'};
 const TUC_TIME=8,NAVE_TIME=12;
-const FORM={tito:{n:'Tutui',sp:210,jp:640},onca:{n:'Onça',sp:290,jp:700},arara:{n:'Arara',sp:200,jp:600},tatu:{n:'Tatu',sp:230,jp:600},macaco:{n:'Macaco',sp:230,jp:680},leao:{n:'Leão',sp:260,jp:780}};
+const FORM={tito:{n:__("Tutui"),sp:210,jp:640},onca:{n:__("Onça"),sp:290,jp:700},arara:{n:__("Arara"),sp:200,jp:600},tatu:{n:__("Tatu"),sp:230,jp:600},macaco:{n:__("Macaco"),sp:230,jp:680},leao:{n:__("Leão"),sp:260,jp:780}};
 const ORDER=['tito','onca','arara','tatu','macaco','leao'];
 
 let conts=3,levelGen=0,M,lvl=0,score=0,lives=3,coinsGot=0,time=0,state='title',camX=0,camY=90,muted=false,musicOff=false,best=0,cp=null,shake=0;

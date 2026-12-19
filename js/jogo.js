@@ -134,7 +134,7 @@ function resetArena(){M.boss=makeBoss(M.boss.k,M.A);M.sweep=null;M.arena=false;M
 
 function die(){
  if(P.dead)return;
- if(M.cre){let x=Math.floor((P.x+8)/T);for(let k=0;k<M.W;k++){const c=Math.max(1,x-k);let top=-1;for(let y=1;y<H;y++)if(stand(c,y)&&!stand(c,y-1)){top=y;break}if(top>0){P.x=c*T+4;P.y=top*T-P.h-2;break}}P.vx=0;P.vy=0;P.inv=1;say('Volta!',P.x+8,P.y-16);return}
+ if(M.cre){let x=Math.floor((P.x+8)/T);for(let k=0;k<M.W;k++){const c=Math.max(1,x-k);let top=-1;for(let y=1;y<H;y++)if(stand(c,y)&&!stand(c,y-1)){top=y;break}if(top>0){P.x=c*T+4;P.y=top*T-P.h-2;break}}P.vx=0;P.vy=0;P.inv=1;say(__("Volta!"),P.x+8,P.y-16);return}
  P.dead=1.3;lives--;P.vy=-520;P.vx=0;sfx('die');
  if(P.mount==='tuc'||P.mount==='nave')M.mounts.push({k:P.mount,x:P.x,y:P.y,w:22,h:18,t:0,face:P.face,gone:1});
  P.mount=null;P.jet=0;P.mag=0;P.mola=0;P.shield=0;P.form='tito';P.dash=0;P.roll=0;P.hang=0;
@@ -151,18 +151,18 @@ function dropMount(){
 function hurt(){
  if(P.inv>0||P.dead||(M.dad&&M.dad.st==='carry'))return;
  if(M.cre)return;
- if(P.shield){P.shield=0;P.inv=1.4;P.vy=-480;sfx('hurt');burst(P.x+8,P.y+11,'#7fd3ff',12,160);say('Escudo!',P.x+8,P.y-14);return}
- if(P.mount){const n={cap:'Cavalinho fugiu!',tuc:'Tucano voou!',car:'O carrinho escapou!',nave:'A nave voou embora!'}[P.mount];dropMount();P.inv=1.4;P.vy=-480;sfx('hurt');say(n,P.x+8,P.y-14);return}
- if(P.form!=='tito'){P.form='tito';P.hang=0;P.wcdM=[8,5,3][UPG.bone||0];P.wcd=P.wcdM;P.dash=0;P.roll=0;P.inv=1.4;P.vy=-480;sfx('hurt');burst(P.x+8,P.y+13,'#7dff9a',14,160);say('Voltou a ser Tutui!',P.x+8,P.y-16);return}
- if(bud.on){bud.on=false;P.inv=1.6;P.vy=-480;sfx('save');shake=.35;for(let i=0;i<3;i++)burst(bud.x,bud.y,['#f6ff8a','#ffffff','#9dff7a'][i],12,180);say('Lumi te salvou!',P.x+8,P.y-16);return}
+ if(P.shield){P.shield=0;P.inv=1.4;P.vy=-480;sfx('hurt');burst(P.x+8,P.y+11,'#7fd3ff',12,160);say(__("Escudo!"),P.x+8,P.y-14);return}
+ if(P.mount){const n={cap:__("Cavalinho fugiu!"),tuc:__("Tucano voou!"),car:__("O carrinho escapou!"),nave:__("A nave voou embora!")}[P.mount];dropMount();P.inv=1.4;P.vy=-480;sfx('hurt');say(n,P.x+8,P.y-14);return}
+ if(P.form!=='tito'){P.form='tito';P.hang=0;P.wcdM=[8,5,3][UPG.bone||0];P.wcd=P.wcdM;P.dash=0;P.roll=0;P.inv=1.4;P.vy=-480;sfx('hurt');burst(P.x+8,P.y+13,'#7dff9a',14,160);say(__("Voltou a ser Tutui!"),P.x+8,P.y-16);return}
+ if(bud.on){bud.on=false;P.inv=1.6;P.vy=-480;sfx('save');shake=.35;for(let i=0;i<3;i++)burst(bud.x,bud.y,['#f6ff8a','#ffffff','#9dff7a'][i],12,180);say(__("Lumi te salvou!"),P.x+8,P.y-16);return}
  die();
 }
 
 function breakWall(fx,dir,c){
  for(const x of[fx,fx+dir])for(let y=0;y<H;y++)if(tile(x,y)===c){M.g[y][x]='.';(M.broken=M.broken||[]).push([x,y]);burst(x*T+12,y*T+12,c==='R'?'#9a9590':'#2f7d3a',4,150);if(c==='V'&&Math.random()<.5)burst(x*T+12,y*T+12,'#e8e0c0',2,120)}
- score+=50;shake=.35;sfx('boom');say(c==='R'?'Crash!':'Corta!',fx*T+12,P.y-10);
+ score+=50;shake=.35;sfx('boom');say(c==='R'?__("Crash!"):__("Corta!"),fx*T+12,P.y-10);
 }
-function morph(to){if(P.dead)return;if(P.wcd>0){say('Boné recarregando...',P.x+8,P.y-16);return}if(P.fcd>0)return;
+function morph(to){if(P.dead)return;if(P.wcd>0){say(__("Boné recarregando..."),P.x+8,P.y-16);return}if(P.fcd>0)return;
  const nx=to||ORDER[(ORDER.indexOf(P.form)+1)%ORDER.length];if(nx===P.form)return;
  if(nx!=='tito'&&P.mount)dropMount();
  P.form=nx;P.fcd=.45;P.dash=0;P.roll=0;P.cool=0;P.hang=0;sfx('morph');shake=.15;
@@ -177,7 +177,7 @@ function attack(){if(P.dead)return;
  else if(P.form==='arara'){P.cool=.22;P.shotT=.12;M.fea.push({x:P.x+8+P.face*12,y:P.y+12,vx:P.face*430,t:0});sfx('feather')}
  else if(P.form==='tatu'){P.roll=1.3;P.cool=1.6;sfx('roll')}
  else if(P.form==='macaco'){if(M.ban.some(b=>b.who===(P===PT?0:1)))return;P.cool=.25;P.shotT=.14;M.ban.push({x:P.x+8+P.face*10,y:P.y+9,vx:P.face*480,dir:P.face,t:0,hb:0,who:P===PT?0:1});sfx('feather')}
- else if(P.form==='leao'){P.cool=1.3;P.roarT=.45;sfx('roar');shake=.45;M.roar.push({x:P.x+8+P.face*10,y:P.y+15,t:0});say('ROOOAR!',P.x+8,P.y-18);
+ else if(P.form==='leao'){P.cool=1.3;P.roarT=.45;sfx('roar');shake=.45;M.roar.push({x:P.x+8+P.face*10,y:P.y+15,t:0});say(__("ROOOAR!"),P.x+8,P.y-18);
   for(const e of M.en){if(e.dead||e.fall)continue;const dx=e.x+e.w/2-(P.x+8),dy=e.y+e.h/2-(P.y+13);if(dx*dx+dy*dy<130*130){if(e.bub>0)popEnemy(e);else kill(e)}}
   const B=M.boss;if(M.arena&&B.hp>0&&!(B.dead>0)){const dx=B.x+B.w/2-(P.x+8),dy=B.y+B.h/2-(P.y+13);if(dx*dx+dy*dy<180*180)bossStrike('roar')}}
  if(P.form!=='tito'&&!(P.espada>0))P.cool*=1-.2*(UPG.bicho||0);
@@ -192,38 +192,38 @@ function bossHit(){
  const B=M.boss;B.hp--;B.inv=1.1;shake=.3;sfx('boss');
  burst(B.x+B.w/2,B.y+8,'#fff',14,180);
  if(B.hp<=0){
-  B.dead=2;score+=1000;shake=1;sfx('boom');say('Chefão derrotado! +1000',B.x+B.w/2,B.y-14);
+  B.dead=2;score+=1000;shake=1;sfx('boom');say(__("Chefão derrotado! +1000"),B.x+B.w/2,B.y-14);
   for(let i=0;i<5;i++)burst(B.x+Math.random()*B.w,B.y+Math.random()*B.h,['#ffcf3f','#ff6f59','#fff'][i%3],12,220);
   for(const e of M.en)if(e.arena&&!e.dead)kill(e);
   M.shots.length=0;M.sweep=null;if(M.bq.length)M.nextBossT=2.4;else M.flagOn=true;
  }else say(B.hp+'×',B.x+B.w/2,B.y-12);
 }
 
-function bossKill(){const B=M.boss;B.hp=0;B.dead=2;score+=1500;shake=1;sfx('boom');say('Chefão derrotado! +1500',B.x+B.w/2,B.y-14);
+function bossKill(){const B=M.boss;B.hp=0;B.dead=2;score+=1500;shake=1;sfx('boom');say(__("Chefão derrotado! +1500"),B.x+B.w/2,B.y-14);
  for(let i=0;i<6;i++)burst(B.x+Math.random()*B.w,B.y+Math.random()*B.h,['#ffcf3f','#ff6f59','#fff'][i%3],12,220);
  for(const e of M.en)if(e.arena&&!e.dead)kill(e);
  M.shots.length=0;M.sweep=null;if(M.bq.length)M.nextBossT=2.4;else M.flagOn=true}
 function bossStrike(kind){const B=M.boss;if(!B||B.hp<=0||B.dead>0||B.inv>0)return;
- if(!B.hpMode){if(kind==='bubble'||kind==='feather'||kind==='banana'){B.chip=(B.chip||0)+1;if(B.chip>=3){B.chip=0;bossHit()}else say((kind==='bubble'?'Bolha ':'Pena ')+B.chip+'/3',B.x+B.w/2,B.y-8)}else bossHit();return}
+ if(!B.hpMode){if(kind==='bubble'||kind==='feather'||kind==='banana'){B.chip=(B.chip||0)+1;if(B.chip>=3){B.chip=0;bossHit()}else say((kind==='bubble'?__("Bolha "):__("Pena "))+B.chip+'/3',B.x+B.w/2,B.y-8)}else bossHit();return}
  const base={bubble:1,feather:1,banana:2,stomp:3,dash:4,roll:4,roar:3,sword:5}[kind]||1,dz=B.st==='daze';
  const dmg=dz?(kind==='stomp'?8:base*2):base;
  B.hp=Math.max(0,B.hp-dmg);B.inv=dz?.3:(kind==='bubble'||kind==='feather'?.1:.6);
  sfx(dz?'boss':'stomp');burst(B.x+B.w/2,B.y+B.h/3,dz?'#ffe14a':'#ffffff',dz?16:8,dz?200:120);say('-'+dmg,B.x+B.w/2,B.y-8);
  if(B.hp<=0){bossKill();return}
- if(!dz&&B.dazeBy.includes(kind)){B.st='daze';B.daze=3.2;shake=.3;sfx('dizzy');say(B.k==='snake'?'A sucuri ficou tonta!':'O polvo ficou tonto!',B.x+B.w/2,B.y-24)}
+ if(!dz&&B.dazeBy.includes(kind)){B.st='daze';B.daze=3.2;shake=.3;sfx('dizzy');say(B.k==='snake'?__("A sucuri ficou tonta!"):__("O polvo ficou tonto!"),B.x+B.w/2,B.y-24)}
 }
 function stepFamily(dt){
  const D=M.dad;
  if(D&&D.st!=='done'){D.t+=dt;
-  if(D.st==='wait'){if(!P.dead&&P.x>D.trig*T){D.st='in';D.x=camX-30;D.y=camY-20;sfx('save');shake=.3;say('Papai Herói chegou!',P.x+8,P.y-26)}}
+  if(D.st==='wait'){if(!P.dead&&P.x>D.trig*T){D.st='in';D.x=camX-30;D.y=camY-20;sfx('save');shake=.3;say(__("Papai Herói chegou!"),P.x+8,P.y-26)}}
   else if(D.st==='in'){if(P.dead){D.st='out'}else{const dx=P.x+8-D.x,dy=P.y-22-D.y,ds=Math.hypot(dx,dy),sp=650*dt;D.face=dx>=0?1:-1;
-    if(ds<=sp+3){D.st='carry';if(P.mount)dropMount();P.hang=0;P.dash=0;P.roll=0;say('Segura, filho!',D.x,D.y-14);sfx('mount')}else{D.x+=dx/ds*sp;D.y+=dy/ds*sp}}}
+    if(ds<=sp+3){D.st='carry';if(P.mount)dropMount();P.hang=0;P.dash=0;P.roll=0;say(__("Segura, filho!"),D.x,D.y-14);sfx('mount')}else{D.x+=dx/ds*sp;D.y+=dy/ds*sp}}}
   else if(D.st==='carry'){D.face=1;D.y+=(6.5*T-D.y)*Math.min(1,dt*3);D.x+=240*dt;
    for(const e of M.en){if(e.dead||e.fall)continue;if(Math.abs(e.x+e.w/2-D.x)<44&&Math.abs(e.y+e.h/2-(D.y+24))<60){kill(e);burst(e.x+e.w/2,e.y,'#ffcf3f',8,140)}}
-   if(D.x>D.end*T){D.st='out';D.ok=1;P.vy=-220;P.shield=1;P.inv=1;say('Vai, campeão! Te vejo no colégio!',D.x,D.y-16);sfx('item');burst(P.x+8,P.y+10,'#ffcf3f',14,160)}}
+   if(D.x>D.end*T){D.st='out';D.ok=1;P.vy=-220;P.shield=1;P.inv=1;say(__("Vai, campeão! Te vejo no colégio!"),D.x,D.y-16);sfx('item');burst(P.x+8,P.y+10,'#ffcf3f',14,160)}}
   else if(D.st==='out'){D.face=1;D.x+=170*dt;D.y-=240*dt;if(D.y<camY-90)D.st='done'}}
  const Mo=M.mom;
- if(Mo&&Mo.st==='wait'&&!P.dead&&Math.abs(P.x+8-Mo.x)<34){Mo.st='given';lives=Math.min(5,lives+1);P.shield=1;sfx('life');burst(Mo.x,12*T,'#ff7ab8',16,170);say('Toma a lancheira, filho!',Mo.x,13*T-48);say('+1 vida e escudo',P.x+8,P.y-30)}
+ if(Mo&&Mo.st==='wait'&&!P.dead&&Math.abs(P.x+8-Mo.x)<34){Mo.st='given';lives=Math.min(5,lives+1);P.shield=1;sfx('life');burst(Mo.x,12*T,'#ff7ab8',16,170);say(__("Toma a lancheira, filho!"),Mo.x,13*T-48);say(__("+1 vida e escudo"),P.x+8,P.y-30)}
 }
 function stepBoss(dt){
  const B=M.boss,bx0=M.A*T,bx1=M.W*T,fl=13*T;
@@ -234,11 +234,11 @@ function stepBoss(dt){
  const toP=(P.x+8)>(B.x+B.w/2)?1:-1;
  if(B.k==='queen'){
   if(B.st==='walk'){B.vx=B.dir*62;if(B.stT<=0){B.st='spawn';B.stT=1;B.vx=0}}
-  else{B.vx=0;if(B.stT<=0){const n=M.en.filter(e=>e.arena&&!e.dead).length;if(n<4){for(const d of[-1,1]){const e=mkEnemy('ant',B.x+B.w/2-10,fl,1);e.dir=d;e.vy=-300;M.en.push(e)}sfx('zap');say('Formigas!',B.x+B.w/2,B.y-10)}B.st='walk';B.stT=2.6+Math.random()*1.5;B.dir=toP}}
+  else{B.vx=0;if(B.stT<=0){const n=M.en.filter(e=>e.arena&&!e.dead).length;if(n<4){for(const d of[-1,1]){const e=mkEnemy('ant',B.x+B.w/2-10,fl,1);e.dir=d;e.vy=-300;M.en.push(e)}sfx('zap');say(__("Formigas!"),B.x+B.w/2,B.y-10)}B.st='walk';B.stT=2.6+Math.random()*1.5;B.dir=toP}}
   B.vy=Math.min(B.vy+1900*dt,900);move(B,dt);
   if(B.x<bx0){B.x=bx0;B.dir=1}if(B.x+B.w>bx1){B.x=bx1-B.w;B.dir=-1}if(B.hx)B.dir*=-1;
  }else if(B.k==='rex'){
-  if(B.st==='walk'){B.dir=toP;B.vx=B.dir*55;if(B.stT<=0){B.st='roar';B.stT=.8;shake=.6;sfx('roar');say('RAAAWR!',B.x+B.w/2,B.y-12)}}
+  if(B.st==='walk'){B.dir=toP;B.vx=B.dir*55;if(B.stT<=0){B.st='roar';B.stT=.8;shake=.6;sfx('roar');say(__("RAAAWR!"),B.x+B.w/2,B.y-12)}}
   else if(B.st==='roar'){B.vx=0;if(B.stT<=0){B.st='charge';B.dir=toP}}
   else if(B.st==='charge'){B.vx=B.dir*330;if(Math.random()<.5)parts.push({x:B.x+B.w/2-B.dir*24,y:fl-2,vx:-B.dir*60,vy:-60,life:.4,c:'rgba(255,230,200,.8)'})}
   else{B.vx=0;if(B.stT<=0){B.st='walk';B.stT=1.8+Math.random()}}
@@ -255,7 +255,7 @@ function stepBoss(dt){
    if(B.stT<=0){const r=Math.random();
     if(r<.45){B.st='warn';B.stT=.6;sfx('hiss')}
     else if(r<.75){B.st='spit';B.stT=.9;sfx('hiss');for(let i=0;i<3;i++)M.shots.push({x:hx,y:hy,vx:(P.x+8-hx)*(.7+i*.25)/1.2,vy:-250-i*40,c:'venom'})}
-    else{B.st='tail';B.stT=1.2;const left=(P.x+8)<(bx0+bx1)/2;M.sweep={x:left?bx1+30:bx0-30,dir:left?-1:1};say('Cuidado com o rabo! Pule!',P.x+8,P.y-24)}}}
+    else{B.st='tail';B.stT=1.2;const left=(P.x+8)<(bx0+bx1)/2;M.sweep={x:left?bx1+30:bx0-30,dir:left?-1:1};say(__("Cuidado com o rabo! Pule!"),P.x+8,P.y-24)}}}
   else if(B.st==='warn'){tx=B.ax-40;ty=fl-158;if(B.stT<=0){B.st='strike';B.sx=Math.max(bx0,Math.min(bx1-B.w,P.x+8-B.w/2));B.sy=fl-B.h}}
   else if(B.st==='strike'){tx=B.sx;ty=B.sy;sp=11;if(Math.abs(B.x-tx)<6&&Math.abs(B.y-ty)<6){B.st='recover';B.stT=1.4;shake=.45;sfx('boom');burst(hx,fl-2,'#d9c08a',16,200)}}
   else if(B.st==='recover'){tx=B.sx;ty=B.sy;if(B.stT<=0){B.st='sway';B.stT=1.8}}
@@ -301,7 +301,7 @@ function touchE(e){
   if(!P.dead&&e.cd<=0&&hit(P,e)&&(P.dash>0||P.roll>0)){e.cd=.3;kill(e);return true}
   if(!P.dead&&e.cd<=0&&hit(P,e)){
    const top=e.k!=='jelly'&&P.vy>0&&P.y+P.h-e.y<(e.k==='dino'?16:14);
-   if(top){e.hp--;e.cd=.3;P.vy=e.k==='dino'?-520:-440;P.air=0;if(e.hp<=0)kill(e);else{e.stun=1;sfx('stomp');say('Mais uma!',e.x+e.w/2,e.y-8)}}
+   if(top){e.hp--;e.cd=.3;P.vy=e.k==='dino'?-520:-440;P.air=0;if(e.hp<=0)kill(e);else{e.stun=1;sfx('stomp');say(__("Mais uma!"),e.x+e.w/2,e.y-8)}}
    else if((P.mount==='cap'||P.mount==='car')&&e.k!=='ufo'){e.cd=.4;if(e.hp>1&&P.mount==='cap'){e.hp--;e.stun=1;e.x+=P.face*20;sfx('stomp')}else{kill(e);say('+'+ED[e.k].pts,e.x+e.w/2,e.y-8)}}
    else if(e.k==='dino'&&e.stun>0){}
    else hurt();
@@ -326,7 +326,7 @@ function stepPlayer(dt){
   if(qsel){const q=qsel;qsel=null;morph(q)}
   if(fp){fp=false;attack()}
   P.cool=Math.max(0,P.cool-dt);P.shotT=Math.max(0,P.shotT-dt);P.fcd=Math.max(0,P.fcd-dt);P.wcd=Math.max(0,P.wcd-dt);P.dash=Math.max(0,P.dash-dt);P.roll=Math.max(0,P.roll-dt);
-  if(P.espada>0){P.espada=Math.max(0,P.espada-dt);if(P.espada<=0)say('A espada voltou para o rio',P.x+8,P.y-16)}
+  if(P.espada>0){P.espada=Math.max(0,P.espada-dt);if(P.espada<=0)say(__("A espada voltou para o rio"),P.x+8,P.y-16)}
   if(P.slash>0){P.slash-=dt;const x1=P.face>0?P.x+8:P.x+8-38,x2=x1+38,y1=P.y-6,y2=P.y+32;
    for(const e of M.en){if(e.dead||e.fall||e.bub>0)continue;if(e.x<x2&&e.x+e.w>x1&&e.y<y2&&e.y+e.h>y1)kill(e)}
    const B=M.boss;if(!P.slashHit&&M.arena&&B.hp>0&&!(B.dead>0)&&B.x<x2&&B.x+B.w>x1&&B.y<y2&&B.y+B.h>y1){P.slashHit=1;bossStrike('sword')}}
@@ -357,7 +357,7 @@ function stepPlayer(dt){
    if(J)P.vy=Math.max(P.vy-2800*dt,-280);
    P.vy=Math.min(P.vy+700*dt,260);
    if(J&&P.jet>0&&Math.random()<.6)parts.push({x:P.x+(P.face>0?0:16),y:P.y+18,vx:(Math.random()-.5)*40,vy:160,life:.25,c:Math.random()<.5?'#ffcf3f':'#ff6f59'});
-   if(P.mount==='tuc'||P.mount==='nave'){P.fly-=M.cre?0:dt;if(P.fly<=0){const k=P.mount;dropMount();say(k==='nave'?'A nave voltou para o espaço!':'Tchau, tucano!',P.x+8,P.y-14)}}
+   if(P.mount==='tuc'||P.mount==='nave'){P.fly-=M.cre?0:dt;if(P.fly<=0){const k=P.mount;dropMount();say(k==='nave'?__("A nave voltou para o espaço!"):__("Tchau, tucano!"),P.x+8,P.y-14)}}
    if(P.mount==='nave'&&Math.random()<.5)parts.push({x:P.x+8-P.face*18,y:P.y+P.h-9,vx:-P.face*90,vy:(Math.random()-.5)*30,life:.25,c:Math.random()<.5?'#ffcf3f':'#ff6f59'});
   }else{
    if(P.buf>0&&P.coy>0){P.vy=-(P.mola>0?820:P.mount==='car'?700:FORM[P.form].jp)*(1+.05*(UPG.pulo||0));P.buf=0;P.coy=0;sfx(P.mola>0?'boing':'jump');if(P.mola>0)for(let i=0;i<5;i++)parts.push({x:P.x+8+(Math.random()-.5)*14,y:P.y+P.h,vx:(Math.random()-.5)*120,vy:-40-Math.random()*60,life:.5,c:i%2?'#ffd23f':'#fff'});burst(P.x+8,P.y+P.h,P.mola>0?'#8ee35f':'rgba(255,255,255,.8)',6,70)}
@@ -369,9 +369,9 @@ function stepPlayer(dt){
   {const o=P===PT?HL:PT;if(o&&!o.dead&&!P.dead&&!P.hang&&P.vy>=0&&P.x+P.w>o.x+3&&P.x<o.x+o.w-3){const pb=P.y+P.h;if(pb>=o.y&&pb-P.vy*dt-1<=o.y+3){P.y=o.y-P.h;P.vy=0;P.on=true;P.air=0;if(o.vx)P.x+=o.vx*dt}}}
   if(P.hx){const fx=P.hx>0?Math.floor((P.x+P.w+1)/T):Math.floor((P.x-1)/T),y0=Math.floor(P.y/T),y1=Math.floor((P.y+P.h-1)/T);let wc=null;
    for(let ty=y0;ty<=y1;ty++){const k=tile(fx,ty);if(k==='R'||k==='V'){wc=k;break}}
-   if(!wc&&LV[lvl].need==='leao'&&P.form!=='leao'&&P.on&&!(P.hintT>0)){P.hintT=3;say('Paredão alto! No boné mágico, vire LEÃO',P.x+8,P.y-20)}
+   if(!wc&&LV[lvl].need==='leao'&&P.form!=='leao'&&P.on&&!(P.hintT>0)){P.hintT=3;say(__("Paredão alto! No boné mágico, vire LEÃO"),P.x+8,P.y-20)}
    if(wc){if((wc==='R'&&P.roll>0)||(wc==='V'&&P.dash>0))breakWall(fx,P.hx,wc);
-    else if(!(P.hintT>0)){P.hintT=2.5;say(wc==='R'?'Pedra rachada! No boné mágico, vire TATU e role':'Cipó de espinhos! No boné mágico, vire ONÇA e ataque',P.x+8,P.y-20)}}}
+    else if(!(P.hintT>0)){P.hintT=2.5;say(wc==='R'?__("Pedra rachada! No boné mágico, vire TATU e role"):__("Cipó de espinhos! No boné mágico, vire ONÇA e ataque"),P.x+8,P.y-20)}}}
   if(P.y<0){P.y=0;if(P.vy<0)P.vy=0}
   if(M.arena&&M.boss.hp>0&&P.x<M.A*T){P.x=M.A*T;P.vx=Math.max(0,P.vx)}
   if(P.on&&!was)burst(P.x+8,P.y+P.h,'rgba(255,255,255,.6)',3,40);
@@ -386,15 +386,15 @@ function stepPlayer(dt){
    if(Math.abs(c.x-pcx)<14&&Math.abs(c.y-pcy)<18){c.got=1;coinsGot++;score+=10;addCoin();sfx('coin');burst(c.x,c.y,'#ffd84a',6,90)}}
   for(const it of M.items){if(it.got)continue;
    if(Math.abs(it.x-pcx)<18&&Math.abs(it.y-pcy)<20){it.got=1;score+=50;sfx('item');burst(it.x,it.y,'#fff',12,140);say(ITEM[it.k].n+'!',it.x,it.y-18);
-    if(it.k==='lumi'){if(bud.on){lives=Math.min(5,lives+1);sfx('life');say('+1 vida!',it.x,it.y-30)}else{bud.on=true;bud.x=it.x;bud.y=it.y}}
+    if(it.k==='lumi'){if(bud.on){lives=Math.min(5,lives+1);sfx('life');say(__("+1 vida!"),it.x,it.y-30)}else{bud.on=true;bud.x=it.x;bud.y=it.y}}
     else if(it.k==='esc')P.shield=1;else P[it.k]=ITEM[it.k].d*(1+.4*(UPG.poder||0))*(M.cre?5:1);}}
   if(!P.mount&&P.form==='tito'){for(let i=0;i<M.mounts.length;i++){const m=M.mounts[i];
    if(m.gone||m.cool>0)continue;
    if(P.x<m.x+m.w&&P.x+P.w>m.x&&P.y<m.y+m.h+4&&P.y+P.h>m.y){
     P.mount=m.k;M.mounts.splice(i,1);sfx('mount');burst(pcx,pcy,'#ffcf3f',12,140);
-    if(m.k==='tuc'){P.fly=TUC_TIME;P.vy=-200;say('Voa, tucano!',pcx,P.y-16)}else if(m.k==='nave'){P.fly=NAVE_TIME;P.vy=-200;sfx('zap');say('Nave espacial! X atira laser',pcx,P.y-16)}else if(m.k==='car'){P.vy=-200;say('Vrum vrum! X dá turbo',pcx,P.y-16)}else{P.vy=-250;say('Cavalinho!',pcx,P.y-16)}
+    if(m.k==='tuc'){P.fly=TUC_TIME;P.vy=-200;say(__("Voa, tucano!"),pcx,P.y-16)}else if(m.k==='nave'){P.fly=NAVE_TIME;P.vy=-200;sfx('zap');say(__("Nave espacial! X atira laser"),pcx,P.y-16)}else if(m.k==='car'){P.vy=-200;say(__("Vrum vrum! X dá turbo"),pcx,P.y-16)}else{P.vy=-250;say(__("Cavalinho!"),pcx,P.y-16)}
     break}}}
-  for(const c of M.cps)if(!c.on&&P.x>c.x*T){c.on=1;cp={x:c.x*T+4,y:13*T-PT.h};sfx('cp');burst(c.x*T+12,12*T,'#ffcf3f',10,120);say('Bandeira! Se cair, volta daqui',c.x*T+12,12*T-30)}
+  for(const c of M.cps)if(!c.on&&P.x>c.x*T){c.on=1;cp={x:c.x*T+4,y:13*T-PT.h};sfx('cp');burst(c.x*T+12,12*T,'#ffcf3f',10,120);say(__("Bandeira! Se cair, volta daqui"),c.x*T+12,12*T-30)}
   if(!M.arena&&M.boss.hp>0&&P.x>(M.A+2)*T){M.arena=true;cp={x:(M.A+1)*T,y:13*T-P.h};sfx('boss');shake=.5;say(BN[M.boss.k]+'!',P.x+8,P.y-20)}
   if(M.flagOn&&M.flagH>=1&&P.x+P.w>M.flag+8){levelClear();return true}
  }
@@ -484,14 +484,14 @@ function saveBest(){try{saveShop()}catch(e){}if(score>best){best=score;try{local
 function levelClear(){
  const bonus=Math.max(0,Math.round((300-time)*10));score+=bonus;sfx('win');saveBest();
  const s=Math.floor(time);
- if(lvl<NLV-1){if(NET.role!=='guest')try{localStorage.setItem('tutui-save',JSON.stringify({lvl:lvl+1,score,lives,conts}))}catch(e){}state='clear';showOv('Fase concluída!',`${LV[lvl].boss?'Você venceu '+BN[[].concat(LV[lvl].boss).slice(-1)[0]]+'!':'Você atravessou a '+LV[lvl].name+'!'} Falta${LV.length-1-lvl>1?'m':''} ${LV.length-1-lvl} fase${LV.length-1-lvl>1?'s':''} até o colégio. ${coinsGot} moedas · ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} · bônus +${bonus}. Pontuação: ${score}.`,'Próxima fase',()=>PLAT.mid(()=>startLevel(lvl+1)),'Lojinha',()=>menuShop(()=>PLAT.mid(()=>startLevel(lvl+1))));PLAT.happy();if(coinsGot>0&&NET.role!=='guest'){const n=coinsGot;offerReward('Assistir e ganhar +'+n+' moedas',()=>{WAL+=n;saveShop();sfx('life');$('ovP').textContent+=' Você ganhou +'+n+' moedas!'})}}
- else{state='win';showOv('Chegou ao colégio!',`Tutui passou pelos cipós e pela savana, venceu a Formiga Rainha, o Polvo Gigante, o T-Rex, a Nave-mãe e a Sucuri Gigante e chegou bem na hora do sinal. O papai e a mamãe estavam na porta esperando por ele. Pontuação final: ${score}. Recorde: ${best}.`,'Jogar de novo',newGame);ovM.hidden=false}
+ if(lvl<NLV-1){if(NET.role!=='guest')try{localStorage.setItem('tutui-save',JSON.stringify({lvl:lvl+1,score,lives,conts}))}catch(e){}state='clear';showOv(__("Fase concluída!"),__t([""," "," "," moedas · ",":"," · bônus +",". Pontuação: ","."],LV[lvl].boss?__("Você venceu ")+BN[[].concat(LV[lvl].boss).slice(-1)[0]]+'!':__("Você atravessou a ")+LV[lvl].name+'!',(LV.length-1-lvl>1?__("Faltam N fases até o colégio."):__("Falta 1 fase até o colégio.")).replace('N',LV.length-1-lvl),coinsGot,Math.floor(s/60),String(s%60).padStart(2,'0'),bonus,score),__("Próxima fase"),()=>PLAT.mid(()=>startLevel(lvl+1)),__("Lojinha"),()=>menuShop(()=>PLAT.mid(()=>startLevel(lvl+1))));PLAT.happy();if(coinsGot>0&&NET.role!=='guest'){const n=coinsGot;offerReward(__("Assistir e ganhar +")+n+__(" moedas"),()=>{WAL+=n;saveShop();sfx('life');$('ovP').textContent+=__(" Você ganhou +")+n+__(" moedas!")})}}
+ else{state='win';showOv(__("Chegou ao colégio!"),__t(["Tutui passou pelos cipós e pela savana, venceu a Formiga Rainha, o Polvo Gigante, o T-Rex, a Nave-mãe e a Sucuri Gigante e chegou bem na hora do sinal. O papai e a mamãe estavam na porta esperando por ele. Pontuação final: ",". Recorde: ","."],score,best),__("Jogar de novo"),newGame);ovM.hidden=false}
 }
 function gameOver(){state='over';saveBest();const full=Math.min(5,3+(UPG.vida||0));
  if(conts>0){try{localStorage.setItem('tutui-save',JSON.stringify({lvl,score,lives:full,conts:conts-1}))}catch(e){}
-  showOv('Acabaram as vidas!',`Vocês chegaram à fase ${lvl+1} (${LV[lvl].name}). ${conts>1?'Ainda restam '+conts+' continuações':'Resta a última continuação'}: dá para tentar de novo nesta mesma fase.`,`Continuar na fase ${lvl+1}`,()=>{conts--;lives=full;bud.on=true;startLevel(lvl)},'Começar do início',newGame);offerReward('Assistir e continuar sem gastar',()=>{lives=full;bud.on=true;startLevel(lvl)})}
+  showOv(__("Acabaram as vidas!"),__t(["Vocês chegaram à fase "," (","). ",": dá para tentar de novo nesta mesma fase."],lvl+1,LV[lvl].name,conts>1?__("Ainda restam ")+conts+__(" continuações"):__("Resta a última continuação")),__t(["Continuar na fase ",""],lvl+1),()=>{conts--;lives=full;bud.on=true;startLevel(lvl)},__("Começar do início"),newGame);offerReward(__("Assistir e continuar sem gastar"),()=>{lives=full;bud.on=true;startLevel(lvl)})}
  else{try{localStorage.removeItem('tutui-save')}catch(e){}
-  showOv('Fim de jogo',`Acabaram as vidas e as continuações. Vocês chegaram à fase ${lvl+1} com ${score} pontos. Recorde: ${best}. As moedas e as melhorias da lojinha continuam guardadas.`,'Começar do início',newGame);offerReward('Assistir e continuar na fase '+(lvl+1),()=>{conts=1;lives=full;bud.on=true;startLevel(lvl)})}
+  showOv(__("Fim de jogo"),__t(["Acabaram as vidas e as continuações. Vocês chegaram à fase "," com "," pontos. Recorde: ",". As moedas e as melhorias da lojinha continuam guardadas."],lvl+1,score,best),__("Começar do início"),newGame);offerReward(__("Assistir e continuar na fase ")+(lvl+1),()=>{conts=1;lives=full;bud.on=true;startLevel(lvl)})}
  ovM.hidden=false}
 function newGame(){conts=3;score=0;lives=Math.min(5,3+(UPG.vida||0));bud.on=true;startLevel(0)}
 
